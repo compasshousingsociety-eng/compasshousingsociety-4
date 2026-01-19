@@ -1,0 +1,1742 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <title>Compass Housing - Navbar & Footer Only</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet" />
+
+  <script>
+    (function () {
+      var saved = localStorage.getItem("compass-theme");
+      if (saved === "dark") {
+        document.documentElement.classList.add("dark-theme");
+      }
+    })();
+  </script>
+
+  <style>
+    :root {
+      --color-bg: #ffffff;
+      --color-text: rgb(70, 70, 158);
+      --color-accent: #73bb8c;
+      --transition-fast: 0.25s ease;
+    }
+
+    .dark-theme {
+      --color-bg: #000000;
+      --color-text: #ffffff;
+      --color-accent: #73bb8c;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Nunito", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--color-text);
+      scroll-behavior: smooth;
+      background-color: var(--color-bg);
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background-image: url("images/transparent-logo-1.png");
+      background-repeat: no-repeat;
+      background-position: center;
+      background-size: 570px auto;
+      opacity: 0.10;
+      pointer-events: none;
+      z-index: -1;
+      /* IMPORTANT */
+    }
+
+    .dark-theme body::before {
+      opacity: 0.08;
+      filter: brightness(1.25) contrast(1.1);
+    }
+
+    .page-wrapper {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background-color: transparent;
+      position: relative;
+    }
+
+
+
+    h1 {
+      font-size: 45px;
+      font-weight: 700;
+    }
+
+    h2 {
+      font-size: 35px;
+      font-weight: 600;
+    }
+
+    h3 {
+      font-size: 23px;
+      font-weight: 600;
+    }
+
+    h4,
+    h5,
+    h6 {
+      font-size: 19px;
+      font-weight: 600;
+    }
+
+    span,
+    p,
+    li {
+      font-size: 17px;
+    }
+
+    .section-spacing {
+      padding: 40px 0;
+    }
+
+    .custom-navbar {
+      background-color: var(--color-accent);
+      border-bottom: 1px solid var(--color-accent);
+      transition: background-color var(--transition-fast), border-color var(--transition-fast);
+    }
+
+    .dark-theme .custom-navbar {
+      background-color: #000000;
+      border-bottom-color: var(--color-accent);
+    }
+
+    .navbar-brand {
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      font-size: 18px;
+      text-transform: uppercase;
+      color: #ffffff;
+      background-color: transparent;
+      transition: color var(--transition-fast);
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .navbar-logo {
+      height: 50px;
+      width: 50px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid #ffffff;
+      background-color: #ffffff;
+    }
+
+    .brand-text span {
+      color: var(--color-text);
+      transition: color var(--transition-fast);
+    }
+
+    .dark-theme .brand-text span {
+      color: var(--color-accent);
+    }
+
+    .navbar-nav .nav-link {
+      font-size: 17px;
+      font-weight: 500;
+      padding: 0.35rem 0.85rem;
+      color: #ffffff;
+      position: relative;
+      text-decoration: none;
+      transition: color var(--transition-fast);
+    }
+
+    .navbar-nav .nav-link::before {
+      content: "";
+      position: absolute;
+      left: 0.85rem;
+      right: 0.85rem;
+      bottom: 0.1rem;
+      height: 2px;
+      border-radius: 999px;
+      background: #ffffff;
+      transform: scaleX(0);
+      transform-origin: center;
+      transition: transform var(--transition-fast);
+    }
+
+    .navbar-nav .nav-link:hover,
+    .navbar-nav .nav-link.active {
+      color: var(--color-text);
+    }
+
+    .navbar-nav .nav-link:hover::before,
+    .navbar-nav .nav-link.active::before {
+      transform: scaleX(1);
+    }
+
+    .dropdown-menu {
+      border-radius: 14px;
+      border: 1px solid var(--color-accent);
+      padding: 0.4rem;
+      background-color: var(--color-bg);
+      animation: fadeUp 0.25s ease-out both;
+    }
+
+    .dark-theme .dropdown-menu {
+      background-color: #111827;
+      border-color: var(--color-accent);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.7);
+    }
+
+    .dark-theme .dropdown-item {
+      color: #ffffff;
+    }
+
+
+    .dropdown-item {
+      font-size: 16px;
+      color: var(--color-text);
+    }
+
+    .dark-theme .dropdown-item {
+      color: #ffffff;
+    }
+
+    .dropdown-item:hover {
+      background-color: var(--color-accent);
+      color: #ffffff;
+    }
+
+    .dropdown-pill::before {
+      transform: scaleX(0) !important;
+    }
+
+    .navbar .dropdown-toggle::after {
+      display: inline-block;
+      margin-left: 0.25rem;
+      vertical-align: 0.08em;
+      content: "\25BE";
+      border: 0;
+      font-size: 0.7em;
+    }
+
+    .dark-theme .dropdown-pill {
+      color: #ffffff !important;
+      border-color: #ffffff;
+    }
+
+    .nav-cta-btn {
+      border-radius: 999px;
+      padding: 0.5rem 1.25rem;
+      font-size: 17px;
+      font-weight: 500;
+      border: 1px solid var(--color-text);
+      background-color: var(--color-text);
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      text-decoration: none;
+      transition: background-color var(--transition-fast), color var(--transition-fast),
+        border-color var(--transition-fast), transform var(--transition-fast);
+      white-space: nowrap;
+    }
+
+    .nav-cta-btn:hover {
+      background-color: #ffffff;
+      color: var(--color-text);
+      border-color: var(--color-text);
+      transform: translateY(-1px);
+    }
+
+    .dark-theme .nav-cta-btn {
+      border-color: #ffffff;
+      background-color: #ffffff;
+      color: #000000;
+    }
+
+    .dark-theme .nav-cta-btn:hover {
+      background-color: #000000;
+      color: #ffffff;
+      border-color: #ffffff;
+    }
+
+    .navbar-toggler {
+      border: 1px solid #ffffff;
+      padding: 9px 10px;
+      border-radius: 12px;
+      background-color: transparent;
+    }
+
+    .navbar-toggler:focus {
+      box-shadow: none;
+    }
+
+    .navbar-toggler-icon {
+      background-image: none;
+      width: 1.5rem;
+      height: 1.5rem;
+      position: relative;
+      border-top: 2px solid var(--color-text);
+      border-radius: 0;
+    }
+
+    .navbar-toggler-icon::before,
+    .navbar-toggler-icon::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background-color: var(--color-text);
+      border-radius: 999px;
+    }
+
+    .navbar-toggler-icon::before {
+      top: 0.3rem;
+    }
+
+    .navbar-toggler-icon::after {
+      bottom: 0.3rem;
+    }
+
+    @keyframes slideFromLeft {
+      from {
+        opacity: 0;
+        transform: translateX(-16px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    .navbar-collapse.show .navbar-nav {
+      animation: slideFromLeft 0.25s ease-out;
+    }
+
+    .theme-toggle {
+      border: 1px solid var(--color-text);
+      background-color: var(--color-text);
+      color: var(--color-bg);
+      border-radius: 999px;
+      padding: 0.25rem 0.6rem 0.25rem 0.9rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      cursor: pointer;
+      transition: background-color var(--transition-fast), color var(--transition-fast),
+        border-color var(--transition-fast), transform var(--transition-fast);
+      white-space: nowrap;
+    }
+
+    .theme-toggle:hover {
+      transform: translateY(-1px);
+      border-color: var(--color-accent);
+    }
+
+    .theme-label {
+      white-space: nowrap;
+      text-transform: lowercase;
+    }
+
+    .theme-circle {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background-color: var(--color-accent);
+      position: relative;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .theme-circle span {
+      font-size: 15px;
+      line-height: 1;
+      color: var(--color-text);
+    }
+
+    .dark-theme .theme-toggle {
+      background-color: var(--color-accent);
+      color: #ffffff;
+    }
+
+    .dark-theme .theme-circle {
+      background-color: var(--color-bg);
+    }
+
+    /* FOOTER */
+    .site-footer {
+      background-color: var(--color-accent);
+      color: #ffffff;
+      padding: 40px 0 30px;
+      transition: color var(--transition-fast);
+      margin-top: auto;
+    }
+
+    .dark-theme .site-footer {
+      background-color: #000000;
+      border-top: 1px solid var(--color-accent);
+    }
+
+    .footer-top {
+      padding-bottom: 20px;
+      border-bottom: 1px solid #ffffff;
+      margin-bottom: 20px;
+    }
+
+    .footer-heading {
+      font-size: 19px;
+      font-weight: 700;
+      margin-bottom: 0.75rem;
+    }
+
+    .footer-text {
+      opacity: 0.9;
+      max-width: 320px;
+    }
+
+    .footer-links {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .footer-links li+li {
+      margin-top: 0.4rem;
+    }
+
+    .footer-links a {
+      color: #ffffff;
+      text-decoration: none;
+      opacity: 0.9;
+    }
+
+    .footer-links a:hover {
+      opacity: 1;
+      text-decoration: underline;
+    }
+
+    .footer-subscribe-form {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: nowrap;
+    }
+
+    .footer-subscribe-input {
+      flex: 1;
+      border-radius: 999px;
+      border: 1px solid var(--color-accent);
+      padding: 0.45rem 0.9rem;
+      background-color: #ffffff;
+      color: rgb(70, 70, 158);
+      outline: none;
+    }
+
+    .footer-subscribe-input::placeholder {
+      color: rgb(70, 70, 158);
+      opacity: 0.8;
+    }
+
+    .footer-subscribe-btn {
+      border-radius: 999px;
+      border: 1px solid rgb(70, 70, 158);
+      background-color: rgb(70, 70, 158);
+      color: #ffffff;
+      padding: 0.45rem 1.1rem;
+      font-size: 15px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .footer-subscribe-btn:hover {
+      background-color: #ffffff;
+      color: rgb(70, 70, 158);
+      border-color: rgb(70, 70, 158);
+    }
+
+    .dark-theme .footer-subscribe-btn {
+      background-color: var(--color-accent);
+      border-color: var(--color-accent);
+      color: #000000;
+    }
+
+    .dark-theme .footer-subscribe-btn:hover {
+      background-color: #000000;
+      color: #ffffff;
+      border-color: #ffffff;
+    }
+
+    .dark-theme .footer-subscribe-input {
+      background-color: #000000;
+      color: #ffffff;
+      border-color: var(--color-accent);
+    }
+
+    .dark-theme .footer-subscribe-input::placeholder {
+      color: #ffffff;
+      opacity: 0.8;
+    }
+
+    .footer-bottom {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    @media (min-width: 768px) {
+      .footer-bottom {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+      }
+    }
+
+    .footer-bottom p {
+      margin: 0;
+      font-size: 17px;
+    }
+
+    .footer-socials {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .footer-social {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 1px solid #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      text-decoration: none;
+      color: #ffffff;
+      transition: background-color var(--transition-fast), color var(--transition-fast),
+        transform var(--transition-fast);
+    }
+
+    .footer-social:hover {
+      background-color: #ffffff;
+      color: rgb(70, 70, 158);
+      transform: translateY(-1px);
+    }
+
+    .footer-carousel {
+      max-width: 320px;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.5);
+      margin-top: 0.75rem;
+    }
+
+    .footer-carousel img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+    }
+
+    .footer-carousel .carousel-caption {
+      background: rgba(70, 70, 158, 0.4);
+      border-radius: 12px;
+      padding: 0.35rem 0.6rem;
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(16px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media (max-width: 575.98px) {
+      .footer-subscribe-form {
+        flex-direction: column;
+      }
+
+      .footer-subscribe-btn {
+        width: 100%;
+        text-align: center;
+      }
+
+      .nav-cta-btn {
+        padding: 0.35rem 0.9rem;
+        font-size: 14px;
+      }
+    }
+
+
+    .badge-soft-accent {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
+      background-color: rgba(115, 187, 140, 0.18);
+      color: var(--color-text);
+      font-weight: 600;
+      animation: fadeUp 0.6s ease-out;
+    }
+
+    .badge-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background-color: var(--color-accent);
+    }
+
+    .btn-primary-soft {
+      border-radius: 999px;
+      padding: 0.7rem 1.6rem;
+      border: 1px solid var(--color-accent);
+      background-color: var(--color-accent);
+      color: #ffffff;
+      font-size: 17px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background-color var(--transition-fast), color var(--transition-fast),
+        border-color var(--transition-fast), transform var(--transition-fast);
+    }
+
+    .btn-primary-soft:hover {
+      background-color: var(--color-bg);
+      color: var(--color-accent);
+      border-color: var(--color-accent);
+      transform: translateY(-1px);
+
+    }
+
+    .btn-outline-soft {
+      border-radius: 999px;
+      padding: 0.7rem 1.6rem;
+      border: 1px solid var(--color-accent);
+      background-color: var(--color-accent);
+      color: #ffffff;
+      font-size: 17px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background-color var(--transition-fast), color var(--transition-fast),
+        border-color var(--transition-fast), transform var(--transition-fast);
+    }
+
+    .btn-outline-soft:hover {
+      background-color: var(--color-bg);
+      color: var(--color-accent);
+      border-color: var(--color-accent);
+      transform: translateY(-1px);
+
+    }
+
+    .hero-section {
+      position: relative;
+      overflow: hidden;
+      transition: color var(--transition-fast);
+    }
+
+    .hero-section .accent-pill {
+      position: absolute;
+      width: 160px;
+      height: 160px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(115, 187, 140, 0.4), transparent 65%);
+      top: -40px;
+      right: -40px;
+      pointer-events: none;
+    }
+
+    .hero-section .hero-metric {
+      display: flex;
+      flex-direction: column;
+      gap: 0.15rem;
+    }
+
+    .hero-section .hero-metric strong {
+      font-size: 23px;
+    }
+
+    .hero-section .hero-metric span {
+      opacity: 0.8;
+    }
+
+    .hero-media-wrapper {
+      position: relative;
+      max-width: 520px;
+      margin-left: auto;
+      animation: fadeUp 0.7s ease-out;
+    }
+
+    .hero-media-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .hero-media-card {
+      border-radius: 18px;
+      overflow: hidden;
+      background-color: #ffffff;
+      box-shadow: 0 20px 40px rgba(70, 70, 158, 0.14);
+      transform-origin: center;
+      transition: transform var(--transition-fast), box-shadow var(--transition-fast), background-color var(--transition-fast), border-color var(--transition-fast);
+    }
+
+    .hero-media-card img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+    }
+
+    .hero-media-card.small img {
+      height: 120px;
+    }
+
+    .hero-media-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 24px 55px rgba(70, 70, 158, 0.2);
+    }
+
+    .dark-theme .hero-media-card {
+      background-color: #000000;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.8);
+      border: 1px solid var(--color-accent);
+    }
+
+    .hero-floating-badge {
+      position: absolute;
+      left: -20px;
+      bottom: -24px;
+      background-color: rgb(70, 70, 158);
+      color: #ffffff;
+      padding: 0.7rem 1.1rem;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      box-shadow: 0 18px 36px rgba(70, 70, 158, 0.4);
+    }
+
+    .hero-floating-badge .dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background-color: var(--color-accent);
+    }
+
+    .service-tab-row {
+      margin-top: 40px;
+    }
+
+    .service-tab {
+      border-radius: 999px;
+      padding: 0.7rem 1rem;
+      background-color: rgba(70, 70, 158, 0.06);
+      color: rgb(70, 70, 158);
+      font-weight: 600;
+      text-align: center;
+      cursor: pointer;
+      transition: background-color var(--transition-fast), color var(--transition-fast), transform var(--transition-fast);
+    }
+
+    .service-tab:hover {
+      transform: translateY(-2px);
+      background-color: rgba(115, 187, 140, 0.18);
+    }
+
+    .service-tab.active {
+      background-color: var(--color-accent);
+      color: #ffffff;
+    }
+
+    .dark-theme .service-tab {
+      background-color: #000000;
+      border: 1px solid rgba(115, 187, 140, 0.4);
+      color: #ffffff;
+    }
+
+    .dark-theme .service-tab.active {
+      background-color: var(--color-accent);
+      color: #000000;
+    }
+
+    /* ABOUT / PROGRESS SECTION */
+    .about-section {
+      background: rgba(115, 187, 140, 0.08);
+      transition: color var(--transition-fast);
+    }
+
+
+
+    .about-image-stack {
+      position: relative;
+      max-width: 460px;
+      animation: fadeUp 0.6s ease-out;
+    }
+
+    .about-image-stack img {
+      border-radius: 18px;
+      box-shadow: 0 18px 40px rgba(70, 70, 158, 0.18);
+    }
+
+    .about-image-stack .top-img {
+      position: absolute;
+      right: -26px;
+      bottom: -26px;
+      width: 55%;
+    }
+
+    .about-badge-round {
+      position: absolute;
+      left: -26px;
+      top: 20%;
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      background-color: #ffffff;
+      border: 4px solid var(--color-accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      color: rgb(70, 70, 158);
+      box-shadow: 0 10px 26px rgba(70, 70, 158, 0.3);
+    }
+
+    .dark-theme .about-badge-round {
+      background-color: #000000;
+      color: #ffffff;
+    }
+
+    .skill-bar {
+      margin-top: 1.1rem;
+    }
+
+    .skill-bar-label {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 0.35rem;
+    }
+
+    .skill-bar-track {
+      width: 100%;
+      height: 8px;
+      border-radius: 999px;
+      background-color: #ffffff;
+      overflow: hidden;
+    }
+
+    .skill-bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, rgb(70, 70, 158), var(--color-accent));
+      transition: width 0.7s ease-out;
+    }
+
+    /* SERVICES GRID */
+    .services-section {
+      transition: color var(--transition-fast);
+    }
+
+
+
+    .services-section .service-card {
+      background-color: #ffffff;
+      border-radius: 18px;
+      padding: 1.6rem 1.5rem;
+      border: 1px solid rgba(70, 70, 158, 0.12);
+      box-shadow: 0 14px 30px rgba(70, 70, 158, 0.08);
+      height: 100%;
+      transition: transform var(--transition-fast), box-shadow var(--transition-fast), border-color var(--transition-fast), background-color var(--transition-fast), color var(--transition-fast);
+    }
+
+    .services-section .service-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 22px 50px rgba(70, 70, 158, 0.18);
+      border-color: var(--color-accent);
+    }
+
+    .services-section .icon-circle {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background-color: rgba(115, 187, 140, 0.2);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      color: rgb(70, 70, 158);
+      margin-bottom: 0.7rem;
+    }
+
+    .services-section ul {
+      padding-left: 1.1rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .services-section li {
+      margin-bottom: 0.25rem;
+    }
+
+    .dark-theme .services-section .service-card {
+      background-color: #000000;
+      border-color: rgba(115, 187, 140, 0.6);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.9);
+      color: #ffffff;
+    }
+
+    .dark-theme .services-section .icon-circle {
+      background-color: rgba(115, 187, 140, 0.3);
+      color: #000000;
+    }
+
+    /* METRICS STRIP */
+    .metrics-strip {
+      border-radius: 18px;
+      background-color: rgb(70, 70, 158);
+      color: #ffffff;
+      padding: 1.2rem 1.4rem;
+      transition: background-color var(--transition-fast), color var(--transition-fast);
+    }
+
+    .metrics-strip strong {
+      font-size: 23px;
+    }
+
+    .metrics-strip span {
+      opacity: 0.9;
+    }
+
+    .dark-theme .metrics-strip {
+      background-color: #000000;
+      border: 1px solid var(--color-accent);
+    }
+
+    /* PROCESS SECTION */
+    .process-section {
+      background: rgba(70, 70, 158, 0.04);
+      transition: color var(--transition-fast);
+    }
+
+
+
+    .step-card {
+      background-color: #ffffff;
+      border-radius: 18px;
+      padding: 1.35rem 1.3rem;
+      border: 1px solid rgba(70, 70, 158, 0.12);
+      box-shadow: 0 12px 26px rgba(70, 70, 158, 0.08);
+      height: 100%;
+      transition: transform var(--transition-fast), box-shadow var(--transition-fast), border-color var(--transition-fast), background-color var(--transition-fast), color var(--transition-fast);
+    }
+
+    .step-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 40px rgba(70, 70, 158, 0.16);
+      border-color: var(--color-accent);
+    }
+
+    .step-number {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background-color: rgba(115, 187, 140, 0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      color: rgb(70, 70, 158);
+      margin-bottom: 0.6rem;
+    }
+
+    .dark-theme .step-card {
+      background-color: #000000;
+      border-color: rgba(115, 187, 140, 0.7);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.9);
+      color: #ffffff;
+    }
+
+    .dark-theme .step-number {
+      background-color: rgba(115, 187, 140, 0.4);
+      color: #000000;
+    }
+
+    /* NEW INSIGHTS SECTION */
+    .insights-section {
+      transition: color var(--transition-fast);
+    }
+
+
+
+    .insight-card {
+      border-radius: 18px;
+      padding: 1.6rem 1.5rem;
+      background-color: #ffffff;
+      border: 1px solid rgba(70, 70, 158, 0.12);
+      box-shadow: 0 14px 30px rgba(70, 70, 158, 0.08);
+      height: 100%;
+      transition: transform var(--transition-fast), box-shadow var(--transition-fast), border-color var(--transition-fast), background-color var(--transition-fast), color var(--transition-fast);
+    }
+
+    .insight-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 40px rgba(70, 70, 158, 0.16);
+      border-color: var(--color-accent);
+    }
+
+    .insight-label {
+      font-weight: 700;
+      margin-bottom: 0.3rem;
+    }
+
+    .dark-theme .insight-card {
+      background-color: #000000;
+      border-color: rgba(115, 187, 140, 0.7);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.9);
+      color: #ffffff;
+    }
+
+    .insights-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.2rem 0.75rem;
+      border-radius: 999px;
+      background-color: rgba(70, 70, 158, 0.08);
+      font-size: 15px;
+    }
+
+    @media (max-width: 991.98px) {
+      .hero-media-wrapper {
+        margin-top: 32px;
+        margin-left: 0;
+      }
+
+      .about-image-stack {
+        margin-bottom: 24px;
+      }
+
+      .about-image-stack .top-img {
+        position: relative;
+        display: block;
+        right: 0;
+        bottom: 0;
+        margin-top: 14px;
+        width: 70%;
+      }
+
+      .about-badge-round {
+        left: 12px;
+        top: 12px;
+        width: 64px;
+        height: 64px;
+      }
+    }
+
+    @media (max-width: 575.98px) {
+      .hero-floating-badge {
+        position: static;
+        margin-top: 16px;
+      }
+
+      .hero-section .accent-pill {
+        display: none;
+      }
+    }
+
+
+    .navbar-nav .nav-link::before {
+      display: none !important;
+    }
+
+    .navbar-nav .nav-link:hover::before,
+    .navbar-nav .nav-link.active::before {
+      transform: none !important;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="page-wrapper">
+    <header class="sticky-top">
+      <nav class="navbar navbar-expand-lg custom-navbar">
+        <div class="container align-items-center">
+          <!-- LOGO + BRAND -->
+          <a class="navbar-brand" href="#">
+            <img src="images/colored-logo[1].png" alt="Compass Housing Logo" class="navbar-logo" />
+            <span class="brand-text">Compass <br><span>Housing</span></span>
+          </a>
+
+          <!-- MOBILE: theme + menu -->
+          <div class="d-flex align-items-center ms-auto gap-2 d-lg-none">
+            <button class="theme-toggle" id="themeToggleMobile" type="button" aria-label="Toggle theme">
+              <span class="theme-label">Theme</span>
+              <span class="theme-circle">
+                <span id="themeIconMobile">☾</span>
+              </span>
+            </button>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"
+              aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+              <span class="navbar-toggler-icon"></span>
+            </button>
+          </div>
+
+          <div class="collapse navbar-collapse justify-content-end" id="mainNav">
+            <ul class="navbar-nav align-items-lg-center me-lg-3">
+              <!-- DROPDOWN 1: MODELS -->
+              <li class="nav-item dropdown">
+                <a class="nav-link dropdown-toggle dropdown-pill" href="#" id="modelsDropdown" role="button"
+                  data-bs-toggle="dropdown" aria-expanded="false">
+                  Home
+                </a>
+                <ul class="dropdown-menu" aria-labelledby="modelsDropdown">
+                  <li><a class="dropdown-item" href="index.html">Home 1 -
+                      Skyline Towers</a></li>
+                  <li><a class="dropdown-item" href="home2.html">Home 2 -
+                      Garden Residency</a></li>
+                </ul>
+              </li>
+
+              <!-- DROPDOWN 2: SERVICES -->
+              <li class="nav-item dropdown">
+                <a class="nav-link dropdown-toggle dropdown-pill active" href="#" id="servicesDropdown" role="button"
+                  data-bs-toggle="dropdown" aria-expanded="false">
+                  Services List
+                </a>
+                <ul class="dropdown-menu" aria-labelledby="servicesDropdown">
+                  <li><a class="dropdown-item" href="services.html">Services
+                      screen</a></li>
+                  <li><a class="dropdown-item" href="servicesdetails.html">Services Details</a></li>
+                </ul>
+              </li>
+
+              <!-- DROPDOWN 3: BLOGS -->
+              <li class="nav-item dropdown">
+                <a class="nav-link dropdown-toggle dropdown-pill" href="#" id="blogsDropdown" role="button"
+                  data-bs-toggle="dropdown" aria-expanded="false">
+                  Blogs
+                </a>
+                <ul class="dropdown-menu" aria-labelledby="blogsDropdown">
+                  <li><a class="dropdown-item" href="blog.html">Blog </a></li>
+                  <li><a class="dropdown-item" href="blogdetails.html">Blog
+                      complete Details</a></li>
+                  <li><a class="dropdown-item" href="comingsoonpage.html">Coming Soon Page</a></li>
+                </ul>
+              </li>
+
+              <li class="nav-item">
+                <a class="nav-link" href="aboutus.html">About us</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="contactus.html">Contact Us</a>
+              </li>
+
+              <!-- mobile-only Get in touch -->
+              <li class="nav-item d-lg-none mt-3">
+                <a href="getintocuh.html" class="nav-cta-btn text-center">
+                  <span>Get in touch</span>
+                </a>
+              </li>
+            </ul>
+
+            <!-- DESKTOP: theme + get in touch -->
+            <div class="d-none d-lg-flex align-items-center gap-3 mt-3 mt-lg-0">
+              <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle theme">
+                <span class="theme-label">THEME</span>
+                <span class="theme-circle">
+                  <span id="themeIcon">☾</span>
+                </span>
+              </button>
+              <a href="#" class="nav-cta-btn">
+                <span>Get in touch</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="flex-grow-1">
+
+      <section class="hero-section section-spacing">
+        <div class="accent-pill"></div>
+        <div class="container">
+          <div class="row align-items-center g-4">
+            <div class="col-lg-6">
+
+              <h1 class="mb-3">
+                Empowering Your Success with Digital Expertise
+              </h1>
+              <p class="mb-4">
+                Grow your brand with full-funnel digital marketing — from
+                strategy and content to performance ads and conversion-focused
+                experiences. We blend creativity, data and automation to help
+                you scale with confidence.
+              </p>
+
+              <div class="d-flex flex-wrap gap-3 mb-4">
+                <a href="servicesdetails.html" class="btn-primary-soft">
+                  Get Started Today
+                </a>
+                <a href="aboutus.html" class="btn-outline-soft">
+                  View Case Studies
+                </a>
+              </div>
+
+              <div class="d-flex flex-wrap gap-4">
+                <div class="hero-metric">
+                  <strong>3k+</strong>
+                  <span>Campaigns launched</span>
+                </div>
+                <div class="hero-metric">
+                  <strong>200+</strong>
+                  <span>Active clients worldwide</span>
+                </div>
+                <div class="hero-metric">
+                  <strong>16+</strong>
+                  <span>Industry verticals served</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-lg-6">
+              <div class="hero-media-wrapper">
+                <div class="hero-media-grid">
+                  <div class="hero-media-card">
+                    <img
+                      src="https://images.pexels.com/photos/1181671/pexels-photo-1181671.jpeg?auto=compress&cs=tinysrgb&w=1200"
+                      alt="Team collaborating on digital marketing strategy" />
+                  </div>
+                  <div class="hero-media-card small">
+                    <img
+                      src="https://images.pexels.com/photos/1181396/pexels-photo-1181396.jpeg?auto=compress&cs=tinysrgb&w=1200"
+                      alt="Analytics dashboard on laptop" />
+                  </div>
+                  <div class="hero-media-card small">
+                    <img
+                      src="https://images.pexels.com/photos/1181243/pexels-photo-1181243.jpeg?auto=compress&cs=tinysrgb&w=1200"
+                      alt="Content planning board" />
+                  </div>
+                  <div class="hero-media-card">
+                    <img
+                      src="https://images.pexels.com/photos/1181359/pexels-photo-1181359.jpeg?auto=compress&cs=tinysrgb&w=1200"
+                      alt="Marketing team discussion" />
+                  </div>
+                </div>
+
+                <div class="hero-floating-badge">
+                  <span class="dot"></span>
+                  <div>
+                    <strong>ROI-Driven Growth</strong><br />
+                    <span>Average lift in qualified leads</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="row service-tab-row g-3">
+            <div class="col-6 col-md-3">
+              <div class="service-tab active">
+                Digital Strategy
+              </div>
+            </div>
+            <div class="col-6 col-md-3">
+              <div class="service-tab">
+                Content Marketing
+              </div>
+            </div>
+            <div class="col-6 col-md-3">
+              <div class="service-tab">
+                Social Media
+              </div>
+            </div>
+            <div class="col-6 col-md-3">
+              <div class="service-tab">
+                Search & Ads
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="about" class="about-section section-spacing">
+        <div class="container">
+          <div class="row g-4 align-items-center">
+            <div class="col-lg-6">
+              <div class="about-image-stack">
+                <img
+                  src="https://images.pexels.com/photos/1181533/pexels-photo-1181533.jpeg?auto=compress&cs=tinysrgb&w=1200"
+                  alt="Team working together" class="img-fluid main-img" />
+                <img
+                  src="https://images.pexels.com/photos/1181243/pexels-photo-1181243.jpeg?auto=compress&cs=tinysrgb&w=1200"
+                  alt="Creative meeting" class="img-fluid top-img" />
+                <div class="about-badge-round">
+                  8+ yrs
+                </div>
+              </div>
+            </div>
+            <div class="col-lg-6">
+
+              <h2 class="mb-3">
+                Empowering Your Success with Digital Expertise
+              </h2>
+              <p>
+                Our specialists combine strategic thinking, human-centred
+                design
+                and performance marketing to build experiences that customers
+                love and algorithms reward. From brand awareness to revenue
+                optimisation, we manage your entire digital growth engine.
+              </p>
+
+              <div class="skill-bar">
+                <div class="skill-bar-label">
+                  <span>Marketing & Business Growth</span>
+                  <span>Advanced</span>
+                </div>
+                <div class="skill-bar-track">
+                  <div class="skill-bar-fill" style="width:92%;"></div>
+                </div>
+              </div>
+
+              <div class="skill-bar">
+                <div class="skill-bar-label">
+                  <span>Creativity & Engagement</span>
+                  <span>Expert</span>
+                </div>
+                <div class="skill-bar-track">
+                  <div class="skill-bar-fill" style="width:88%;"></div>
+                </div>
+              </div>
+
+              <div class="skill-bar">
+                <div class="skill-bar-label">
+                  <span>Automation & Analytics</span>
+                  <span>Pro Level</span>
+                </div>
+                <div class="skill-bar-track">
+                  <div class="skill-bar-fill" style="width:80%;"></div>
+                </div>
+              </div>
+
+              <div class="mt-4 d-flex flex-wrap gap-3">
+                <a href="servicesdetails.html" class="btn-primary-soft">
+                  Explore Full Service List
+                </a>
+                <a href="contactus.html" class="btn-outline-soft">
+                  Book a Free Audit
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="services" class="services-section section-spacing">
+        <div class="container">
+          <div class="row align-items-end mb-4 g-3">
+            <div class="col-lg-7">
+
+              <h2 class="mb-2">
+                Full-Funnel Digital Marketing Services
+              </h2>
+              <p>
+                We build a connected system of campaigns, content and
+                experiences — so every touchpoint moves your audience
+                closer to conversion.
+              </p>
+            </div>
+            <div class="col-lg-5 text-lg-end">
+              <div class="metrics-strip">
+                <div class="row g-3">
+                  <div class="col-6">
+                    <strong>350+</strong><br>
+                    <span>Brands we’ve guided</span>
+                  </div>
+                  <div class="col-6">
+                    <strong>4.9/5</strong><br>
+                    <span>Average client rating</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="row g-4">
+            <div class="col-md-6 col-lg-3">
+              <div class="service-card">
+                <div class="icon-circle">DS</div>
+                <h3 class="mb-2">Digital Strategy</h3>
+                <p>
+                  Research, audience mapping and channel strategy aligned to
+                  your business goals.
+                </p>
+                <ul>
+                  <li>Brand & competitor analysis</li>
+                  <li>Customer journey</li>
+                  <!-- <li>Quarterly growth roadmaps</li> -->
+                </ul>
+              </div>
+            </div>
+
+            <div class="col-md-6 col-lg-3">
+              <div class="service-card">
+                <div class="icon-circle">CM</div>
+                <h3 class="mb-2">Content Marketing</h3>
+                <p>
+                  Story-driven content that attracts, educates and nurtures
+                  high-intent audiences.
+                </p>
+                <ul>
+                  <li>Blogs & long-form assets</li>
+                  <li>Landing pages & emails</li>
+                  <!-- <li>Video & visual storytelling</li> -->
+                </ul>
+              </div>
+            </div>
+
+            <div class="col-md-6 col-lg-3">
+              <div class="service-card">
+                <div class="icon-circle">SM</div>
+                <h3 class="mb-2">Social Media</h3>
+                <p>
+                  Community-first campaigns built for reach, engagement
+                  and shareability.
+                </p>
+                <ul>
+                  <li>Channel & content calendars</li>
+                  <li>UGC & creator programs</li>
+                  <li>Paid social optimisation</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="col-md-6 col-lg-3">
+              <div class="service-card">
+                <div class="icon-circle">SA</div>
+                <h3 class="mb-2">Search & Ads</h3>
+                <p>
+                  Performance campaigns that turn demand into qualified
+                  leads and sales.
+                </p>
+                <ul>
+                  <li>SEO & technical audits</li>
+                  <li>Search & display ads</li>
+                  <li>Conversion rate optimisation</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="process-section section-spacing">
+        <div class="container">
+          <div class="row g-4 align-items-center">
+            <div class="col-lg-5">
+
+              <h2 class="mb-3">
+                A Clear Path from Discovery to Scale
+              </h2>
+              <p class="mb-3">
+                Every engagement follows a proven framework — so you always
+                know
+                what’s happening, why it matters and how it’s moving the
+                numbers
+                that matter to you.
+              </p>
+              <ul>
+                <li>Dedicated growth team aligned to your KPIs.</li>
+                <li>Weekly performance reviews and clear action items.</li>
+                <li>Quarterly strategy sprints for bigger opportunities.</li>
+              </ul>
+            </div>
+            <div class="col-lg-7">
+              <div class="row g-4">
+                <div class="col-md-4">
+                  <div class="step-card">
+                    <div class="step-number">01</div>
+                    <h4 class="mb-2">Discover</h4>
+                    <p>
+                      Deep dive into your brand, audience and competitive
+                      landscape to uncover growth levers.
+                    </p>
+                  </div>
+                </div>
+                <div class="col-md-4">
+                  <div class="step-card">
+                    <div class="step-number">02</div>
+                    <h4 class="mb-2">Design</h4>
+                    <p>
+                      Build campaign architecture, creative concepts and
+                      content
+                      systems tailored to your goals.
+                    </p>
+                  </div>
+                </div>
+                <div class="col-md-4">
+                  <div class="step-card">
+                    <div class="step-number">03</div>
+                    <h4 class="mb-2">Scale</h4>
+                    <p>
+                      Launch, optimise and expand winning campaigns with clear
+                      reporting and insights.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="insights-section section-spacing">
+        <div class="container">
+          <div class="row align-items-center g-4 mb-3">
+            <div class="col-lg-6">
+
+              <h2 class="mb-3">See Progress in Real Time</h2>
+              <p>
+                Transparent dashboards, weekly snapshots, and quarterly deep dives keep your team fully in control. We
+                translate complex data into clear next steps you can act on.
+
+                Our reports highlight what’s working, what needs attention, and where opportunities lie — without noise
+                or guesswork. With timely insights and practical recommendations, decision-making becomes faster,
+                more confident, and aligned with your goals.
+              </p>
+              <p>
+                Insights are delivered in a format your team can quickly understand and share. Every update is designed
+                to support smarter planning, accountability, and measurable progress.
+              </p>
+              <div class="d-flex flex-wrap gap-3 mt-3">
+                <div class="insights-pill">
+                  <span>Live dashboards</span>
+                </div>
+                <div class="insights-pill">
+                  <span>Weekly email recaps</span>
+                </div>
+                <div class="insights-pill">
+                  <span>Executive reports</span>
+                </div>
+              </div>
+            </div>
+            <div class="col-lg-6">
+              <div class="row g-4">
+                <div class="col-md-6">
+                  <div class="insight-card">
+                    <div class="insight-label">Channel Health</div>
+                    <p>
+                      Quickly see which channels are accelerating and which
+                      need optimisation using simple traffic and revenue
+                      lenses.
+                    </p>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="insight-card">
+                    <div class="insight-label">Budget Efficiency</div>
+                    <p>
+                      Understand how each rupee performs with blended CAC,
+                      ROAS and lifetime value snapshots across campaigns.
+                    </p>
+                  </div>
+                </div>
+                <div class="col-md-12">
+                  <div class="insight-card">
+                    <div class="insight-label">Experiment Library</div>
+                    <p>
+                      Every A/B test is documented with hypothesis, setup and
+                      outcome, so successful experiments can be repeated and
+                      scaled across markets.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="row gy-4 footer-top">
+          <div class="col-lg-4">
+            <h4 class="footer-heading">Compass Housing</h4>
+
+            <div id="footerCarousel" class="carousel slide footer-carousel" data-bs-ride="carousel">
+              <div class="carousel-inner">
+                <div class="carousel-item active">
+                  <img src="https://images.pexels.com/photos/32870/pexels-photo.jpg?auto=compress&cs=tinysrgb&w=1200"
+                    class="d-block w-100" alt="Luxury residential tower at sunset" />
+                  <div class="carousel-caption d-none d-md-block">
+                    <small>Skyline Towers – City View Homes</small>
+                  </div>
+                </div>
+                <div class="carousel-item">
+                  <img
+                    src="https://images.pexels.com/photos/259588/pexels-photo-259588.jpeg?auto=compress&cs=tinysrgb&w=1200"
+                    class="d-block w-100" alt="Modern villa with pool" />
+                  <div class="carousel-caption d-none d-md-block">
+                    <small>Lakeview Villas – Resort Style Living</small>
+                  </div>
+                </div>
+                <div class="carousel-item">
+                  <img
+                    src="https://images.pexels.com/photos/1115804/pexels-photo-1115804.jpeg?auto=compress&cs=tinysrgb&w=1200"
+                    class="d-block w-100" alt="Green community park" />
+                  <div class="carousel-caption d-none d-md-block">
+                    <small>Greenfield Residences – Family Parks</small>
+                  </div>
+                </div>
+              </div>
+              <button class="carousel-control-prev" type="button" data-bs-target="#footerCarousel" data-bs-slide="prev">
+                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Previous</span>
+              </button>
+              <button class="carousel-control-next" type="button" data-bs-target="#footerCarousel" data-bs-slide="next">
+                <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Next</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="col-6 col-lg-2">
+            <h4 class="footer-heading">Pages</h4>
+            <ul class="footer-links">
+              <li><a href="index.html">Home 1</a></li>
+              <li><a href="home2.html">Home 2</a></li>
+              <li><a href="aboutus.html">About us</a></li>
+              <li><a href="services.html">Services</a></li>
+              <li><a href="blog.html">Pricing</a></li>
+              <li><a href="aboutus.html">Portfolio</a></li>
+            </ul>
+          </div>
+
+          <div class="col-6 col-lg-2">
+            <h4 class="footer-heading">Utility Pages</h4>
+            <ul class="footer-links">
+              <li><a href="#">Style Guide</a></li>
+              <li><a href="#">404 Not Found</a></li>
+              <li><a href="#">Password Protected</a></li>
+              <li><a href="#">Licensing</a></li>
+              <li><a href="#">Changelog</a></li>
+            </ul>
+          </div>
+
+          <div class="col-lg-4">
+            <h4 class="footer-heading">Subscribe</h4>
+            <p class="footer-text mb-2">
+              Get alerts on new towers, gated communities, launch offers and
+              price
+              updates in your favourite locations.
+            </p>
+            <form class="footer-subscribe-form" action="#" method="post">
+              <input type="email" class="footer-subscribe-input" placeholder="Enter your email here" required />
+              <button type="submit" class="footer-subscribe-btn">
+                Subscribe
+              </button>
+            </form>
+          </div>
+        </div>
+
+        <div class="footer-bottom mt-3">
+          <p>Copyright © Designed by Compass.com</p>
+          <p>Contact Us: +01 234 567 89</p>
+          <p>Address: PV Tanglewood St, Airport, MS 86000</p>
+          <div class="footer-socials">
+            <a href="#" class="footer-social">F</a>
+            <a href="#" class="footer-social">I</a>
+            <a href="#" class="footer-social">B</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const deskToggle = document.getElementById("themeToggle");
+      const deskIcon = document.getElementById("themeIcon");
+      const mobToggle = document.getElementById("themeToggleMobile");
+      const mobIcon = document.getElementById("themeIconMobile");
+      const THEME_KEY = "compass-theme";
+
+      const serviceTabs = document.querySelectorAll(".service-tab");
+      serviceTabs.forEach((tab) => {
+        tab.addEventListener("click", () => {
+          serviceTabs.forEach((t) => t.classList.remove("active"));
+          tab.classList.add("active");
+        });
+      });
+
+      function isDark() {
+        return root.classList.contains("dark-theme");
+      }
+
+      function updateIcons() {
+        const symbol = isDark() ? "☀" : "☾";
+        if (deskIcon) deskIcon.textContent = symbol;
+        if (mobIcon) mobIcon.textContent = symbol;
+      }
+
+      function applyTheme(theme) {
+        if (theme === "dark") {
+          root.classList.add("dark-theme");
+        } else {
+          root.classList.remove("dark-theme");
+        }
+        updateIcons();
+      }
+
+      function toggleTheme() {
+        const makeDark = !isDark();
+        applyTheme(makeDark ? "dark" : "light");
+        localStorage.setItem(THEME_KEY, makeDark ? "dark" : "light");
+      }
+
+      if (deskToggle) deskToggle.addEventListener("click", toggleTheme);
+      if (mobToggle) mobToggle.addEventListener("click", toggleTheme);
+
+      const savedTheme = localStorage.getItem(THEME_KEY) || "light";
+      applyTheme(savedTheme);
+    })();
+  </script>
+</body>
+
+</html>

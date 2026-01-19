@@ -1,0 +1,1822 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <title>Compass Housing - Blog Page</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet" />
+
+
+
+  <style>
+    :root {
+      --color-bg: #ffffff;
+      --color-text: rgb(70, 70, 158);
+      --color-accent: #73bb8c;
+      --transition-fast: 0.25s ease;
+    }
+
+    .dark-theme {
+      --color-bg: #000000;
+      --color-text: #ffffff;
+      --color-accent: #73bb8c;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+body {
+  margin: 0;
+  font-family: "Nunito";
+  color: var(--color-text);
+  scroll-behavior: smooth;
+  background-color: var(--color-bg); /* REQUIRED */
+}
+
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      margin: auto;
+      background-image: url("images/transparent-logo-1.png");
+      background-repeat: no-repeat;
+      background-position: center;
+      background-size: 570px auto;
+      opacity: 0.10;
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    .dark-theme body::before {
+      opacity: 0.09;
+    }
+
+    .dark-theme .dropdown-menu {
+      background-color: #111827;
+      border-color: var(--color-accent);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.7);
+    }
+
+    .dark-theme .dropdown-item {
+      color: #ffffff;
+    }
+
+    .navbar-nav .nav-link.active,
+    .navbar-nav .nav-link.show {
+      color: var(--color-text) !important;
+    }
+
+  body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-image: url("images/transparent-logo-1.png");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 570px auto;
+  opacity: 0.10;
+  pointer-events: none;
+  z-index: -1;
+}
+
+.dark-theme body::before {
+  opacity: 0.08;
+  filter: brightness(1.25) contrast(1.1);
+}
+
+
+  .page-wrapper {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+
+    h1 {
+      font-size: 45px;
+      font-weight: 700;
+    }
+
+    h2 {
+      font-size: 35px;
+      font-weight: 600;
+    }
+
+    h3 {
+      font-size: 23px;
+      font-weight: 600;
+    }
+
+    h4,
+    h5,
+    h6 {
+      font-size: 19px;
+      font-weight: 600;
+    }
+
+    span,
+    p,
+    li {
+      font-size: 17px;
+    }
+
+    .section-spacing {
+      padding: 50px 0;
+    }
+
+    /* NAVBAR */
+    .custom-navbar {
+      background-color: var(--color-accent);
+      border-bottom: 1px solid var(--color-accent);
+      transition: background-color var(--transition-fast), border-color var(--transition-fast);
+    }
+
+    .dark-theme .custom-navbar {
+      background-color: #000000;
+      border-bottom-color: var(--color-accent);
+    }
+
+    .navbar-brand {
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      font-size: 18px;
+      text-transform: uppercase;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .navbar-logo {
+      height: 50px;
+      width: 50px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid #ffffff;
+      background-color: #ffffff;
+    }
+
+    .brand-text span {
+      color: var(--color-text);
+      transition: color var(--transition-fast);
+    }
+
+    .dark-theme .brand-text span {
+      color: var(--color-accent);
+    }
+
+    .navbar-nav .nav-link {
+      font-size: 17px;
+      font-weight: 500;
+      padding: 0.35rem 0.85rem;
+      color: #ffffff;
+      position: relative;
+      text-decoration: none;
+      transition: color var(--transition-fast);
+    }
+
+    .navbar-nav .nav-link::before {
+      content: "";
+      position: absolute;
+      left: 0.85rem;
+      right: 0.85rem;
+      bottom: 0.1rem;
+      height: 2px;
+      border-radius: 999px;
+      background: #ffffff;
+      transform: scaleX(0);
+      transform-origin: center;
+      transition: transform var(--transition-fast);
+    }
+
+    .navbar-nav .nav-link:hover,
+    .navbar-nav .nav-link.active {
+      color: var(--color-text);
+    }
+
+    .navbar-nav .nav-link:hover::before,
+    .navbar-nav .nav-link.active::before {
+      transform: scaleX(1);
+    }
+
+    .dropdown-item {
+      font-size: 16px;
+      color: var(--color-text);
+    }
+
+    .dark-theme .dropdown-item {
+      color: #ffffff;
+    }
+
+    .dropdown-item:hover {
+      background-color: var(--color-accent);
+      color: #ffffff;
+    }
+
+    .navbar .dropdown-toggle::after {
+      display: inline-block;
+      margin-left: 0.25rem;
+      vertical-align: 0.08em;
+      content: "\25BE";
+      border: 0;
+      font-size: 0.7em;
+    }
+
+    .nav-cta-btn {
+      border-radius: 999px;
+      padding: 0.5rem 1.25rem;
+      font-size: 17px;
+      font-weight: 500;
+      border: 1px solid var(--color-text);
+      background-color: var(--color-text);
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      text-decoration: none;
+      transition: background-color var(--transition-fast), color var(--transition-fast),
+        border-color var(--transition-fast), transform var(--transition-fast);
+      white-space: nowrap;
+    }
+
+    .nav-cta-btn:hover {
+      background-color: #ffffff;
+      color: var(--color-text);
+      border-color: var(--color-text);
+      transform: translateY(-1px);
+    }
+
+    .dark-theme .nav-cta-btn {
+      border-color: #ffffff;
+      background-color: #ffffff;
+      color: #000000;
+    }
+
+    .dark-theme .nav-cta-btn:hover {
+      background-color: #000000;
+      color: #ffffff;
+      border-color: #ffffff;
+    }
+
+    .navbar-toggler {
+      border: 1px solid #ffffff;
+      padding: 9px 10px;
+      border-radius: 12px;
+      background-color: transparent;
+    }
+
+    .navbar-toggler:focus {
+      box-shadow: none;
+    }
+
+    .navbar-toggler-icon {
+      background-image: none;
+      width: 1.5rem;
+      height: 1.5rem;
+      position: relative;
+      border-top: 2px solid var(--color-text);
+      border-radius: 0;
+    }
+
+    .navbar-toggler-icon::before,
+    .navbar-toggler-icon::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background-color: var(--color-text);
+      border-radius: 999px;
+    }
+
+    .navbar-toggler-icon::before {
+      top: 0.3rem;
+    }
+
+    .navbar-toggler-icon::after {
+      bottom: 0.3rem;
+    }
+
+    @keyframes slideFromLeft {
+      from {
+        opacity: 0;
+        transform: translateX(-16px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    .navbar-collapse.show .navbar-nav {
+      animation: slideFromLeft 0.25s ease-out;
+    }
+
+    .theme-toggle {
+      border: 1px solid var(--color-text);
+      background-color: var(--color-text);
+      color: var(--color-bg);
+      border-radius: 999px;
+      padding: 0.25rem 0.6rem 0.25rem 0.9rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      cursor: pointer;
+      transition: background-color var(--transition-fast), color var(--transition-fast),
+        border-color var(--transition-fast), transform var(--transition-fast);
+      white-space: nowrap;
+    }
+
+    .theme-toggle:hover {
+      transform: translateY(-1px);
+      border-color: var(--color-accent);
+    }
+
+    .theme-label {
+      white-space: nowrap;
+      text-transform: lowercase;
+    }
+
+    .theme-circle {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background-color: var(--color-accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .theme-circle span {
+      font-size: 15px;
+      line-height: 1;
+      color: var(--color-text);
+    }
+
+    .dark-theme .theme-toggle {
+      background-color: var(--color-accent);
+      color: #ffffff;
+    }
+
+    .dark-theme .theme-circle {
+      background-color: var(--color-bg);
+    }
+
+    .site-footer {
+      background-color: var(--color-accent);
+      color: #ffffff;
+      padding: 50px 0 30px;
+      transition: background-color var(--transition-fast), color var(--transition-fast);
+      margin-top: auto;
+    }
+
+    .dark-theme .site-footer {
+      background-color: #000000;
+      border-top: 1px solid var(--color-accent);
+    }
+
+    .footer-top {
+      padding-bottom: 20px;
+      border-bottom: 1px solid #ffffff;
+      margin-bottom: 20px;
+    }
+
+    .footer-heading {
+      font-size: 19px;
+      font-weight: 700;
+      margin-bottom: 0.75rem;
+    }
+
+    .footer-text {
+      opacity: 0.9;
+      max-width: 320px;
+    }
+
+    .footer-links {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .footer-links li+li {
+      margin-top: 0.4rem;
+    }
+
+    .footer-links a {
+      color: #ffffff;
+      text-decoration: none;
+      opacity: 0.9;
+    }
+
+    .footer-links a:hover {
+      opacity: 1;
+      text-decoration: underline;
+    }
+
+    .footer-subscribe-form {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: nowrap;
+    }
+
+    .footer-subscribe-input {
+      flex: 1;
+      border-radius: 999px;
+      border: 1px solid var(--color-accent);
+      padding: 0.45rem 0.9rem;
+      background-color: #ffffff;
+      color: rgb(70, 70, 158);
+      outline: none;
+    }
+
+    .footer-subscribe-input::placeholder {
+      color: rgb(70, 70, 158);
+      opacity: 0.8;
+    }
+
+    .footer-subscribe-btn {
+      border-radius: 999px;
+      border: 1px solid rgb(70, 70, 158);
+      background-color: rgb(70, 70, 158);
+      color: #ffffff;
+      padding: 0.45rem 1.1rem;
+      font-size: 15px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .footer-subscribe-btn:hover {
+      background-color: #ffffff;
+      color: rgb(70, 70, 158);
+      border-color: rgb(70, 70, 158);
+    }
+
+    .dark-theme .footer-subscribe-btn {
+      background-color: var(--color-accent);
+      border-color: var(--color-accent);
+      color: #000000;
+    }
+
+    .dark-theme .footer-subscribe-btn:hover {
+      background-color: #000000;
+      color: #ffffff;
+      border-color: #ffffff;
+    }
+
+    .dark-theme .footer-subscribe-input {
+      background-color: #000000;
+      color: #ffffff;
+      border-color: var(--color-accent);
+    }
+
+    .dark-theme .footer-subscribe-input::placeholder {
+      color: #ffffff;
+      opacity: 0.8;
+    }
+
+    .footer-bottom {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    @media (min-width: 768px) {
+      .footer-bottom {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+      }
+    }
+
+    .footer-bottom p {
+      margin: 0;
+      font-size: 17px;
+    }
+
+    .footer-socials {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .footer-social {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 1px solid #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      text-decoration: none;
+      color: #ffffff;
+      transition: background-color var(--transition-fast), color var(--transition-fast),
+        transform var(--transition-fast);
+    }
+
+    .footer-social:hover {
+      background-color: #ffffff;
+      color: rgb(70, 70, 158);
+      transform: translateY(-1px);
+    }
+
+    .footer-carousel {
+      max-width: 320px;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.6);
+      margin-top: 0.75rem;
+    }
+
+    .footer-carousel img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+    }
+
+    .footer-carousel .carousel-caption {
+      background-color: rgba(70, 70, 158, 0.4);
+      border-radius: 12px;
+      padding: 0.35rem 0.6rem;
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(16px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media (max-width: 575.98px) {
+      .footer-subscribe-form {
+        flex-direction: column;
+      }
+
+      .footer-subscribe-btn {
+        width: 100%;
+        text-align: center;
+      }
+
+      .nav-cta-btn {
+        padding: 0.35rem 0.9rem;
+        font-size: 14px;
+      }
+    }
+
+
+    .badge-soft-accent {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
+      background-color: #73bb8c;
+      color: rgb(70, 70, 158);
+      font-weight: 600;
+      animation: fadeUp 0.6s ease-out;
+    }
+
+    .badge-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background-color: rgb(70, 70, 158);
+    }
+
+    .btn-primary-soft {
+      border-radius: 999px;
+      padding: 0.7rem 1.6rem;
+      border: 1px solid var(--color-accent);
+      background-color: var(--color-accent);
+      color: #ffffff;
+      font-size: 17px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background-color var(--transition-fast), color var(--transition-fast),
+        border-color var(--transition-fast), transform var(--transition-fast);
+    }
+
+    .btn-primary-soft:hover {
+      background-color: var(--color-bg);
+      color: var(--color-accent);
+      border-color: var(--color-accent);
+      transform: translateY(-1px);
+    }
+
+    .btn-outline-soft {
+      border-radius: 999px;
+      padding: 0.7rem 1.6rem;
+      border: 1px solid var(--color-accent);
+      background-color: var(--color-accent);
+      color: #ffffff;
+      font-size: 17px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background-color var(--transition-fast), color var(--transition-fast),
+        border-color var(--transition-fast), transform var(--transition-fast);
+    }
+
+    .btn-outline-soft:hover {
+      background-color: var(--color-bg);
+      color: var(--color-accent);
+      border-color: var(--color-accent);
+      transform: translateY(-1px);
+    }
+
+    .dark-theme .btn-outline-soft {
+      border-color: var(--color-accent);
+      color:var(--color-accent);
+      background-color: black;
+    }
+
+  
+
+    .blog-hero-intro {
+      animation: fadeUp 0.6s ease-out;
+    }
+
+    .blog-search-wrapper {
+      max-width: 480px;
+      margin-top: 1rem;
+    }
+
+    .blog-search-input {
+      border-radius: 999px;
+      border: 1px solid rgb(70, 70, 158);
+      padding: 0.55rem 1rem;
+      outline: none;
+      background-color: #ffffff;
+      color: var(--color-text);
+    }
+
+    .dark-theme .blog-search-input {
+      background-color: #000000;
+      color: #ffffff;
+      border-color: var(--color-accent);
+    }
+
+    .blog-pill-filter {
+      border-radius: 999px;
+      padding: 0.7rem 1.6rem;
+      border: 1px solid var(--color-accent);
+      background-color: var(--color-accent);
+      color: #ffffff;
+      font-size: 17px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background-color var(--transition-fast), color var(--transition-fast),
+        border-color var(--transition-fast), transform var(--transition-fast);
+    }
+
+
+    .blog-pill-filter:hover {
+      background-color: var(--color-bg);
+      color: var(--color-accent);
+      border-color: var(--color-accent);
+      transform: translateY(-1px);
+    }
+
+    .dark-theme .blog-pill-filter {
+      background-color: #000000;
+      color: #ffffff;
+      border-color: var(--color-accent);
+    }
+
+    .dark-theme .blog-pill-filter.active,
+    .dark-theme .blog-pill-filter:hover {
+      background-color: #ffffff;
+      color: rgb(70, 70, 158);
+    }
+
+    .hero-feature-img {
+      border-radius: 18px;
+      overflow: hidden;
+      animation: fadeUp 0.7s ease-out;
+    }
+
+    .hero-feature-img img {
+      width: 100%;
+      height: 320px;
+      object-fit: cover;
+    }
+
+    @media (max-width: 991.98px) {
+      .hero-feature-img img {
+        height: 260px;
+      }
+    }
+
+    .spotlight-item {
+      display: flex;
+      flex-wrap: nowrap;
+      gap: 14px;
+      padding: 0.75rem 0;
+      border-bottom: 1px solid rgba(70, 70, 158, 0.25);
+    }
+
+    .spotlight-thumb {
+      width: 120px;
+      height: 80px;
+      border-radius: 10px;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .spotlight-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .spotlight-meta {
+      font-size: 15px;
+      opacity: 0.9;
+    }
+
+    .spotlight-title {
+      font-size: 19px;
+      font-weight: 600;
+    }
+
+    .dark-theme .spotlight-item {
+      border-bottom-color: rgba(115, 187, 140, 0.6);
+    }
+
+    .article-card {
+      border-radius: 14px;
+      border: 1px solid rgb(70, 70, 158);
+      padding: 0;
+      background-color: #ffffff;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .article-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-color: #73bb8c;
+      transform: scaleX(0);
+      transform-origin: left center;
+      transition: transform var(--transition-fast);
+      z-index: 0;
+      opacity: 0.95;
+    }
+
+    .article-card:hover::before {
+      transform: scaleX(1);
+    }
+
+    .article-card-inner {
+      position: relative;
+      z-index: 1;
+      padding: 0.9rem 1rem 1rem;
+      color: rgb(70, 70, 158);
+    }
+
+    .article-img {
+      width: 100%;
+      height: 180px;
+      overflow: hidden;
+    }
+
+    .article-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transform: scale(1.03);
+      transition: transform var(--transition-fast);
+    }
+
+    .article-card:hover .article-img img {
+      transform: scale(1.08);
+    }
+
+    .article-meta {
+      font-size: 15px;
+      opacity: 0.9;
+      margin-bottom: 0.2rem;
+    }
+
+    .article-title {
+      margin-bottom: 0.25rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .article-tag {
+      font-size: 14px;
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      border: 1px solid rgb(70, 70, 158);
+      margin-top: 0.2rem;
+    }
+
+    .article-card:hover .article-card-inner,
+    .article-card:hover .article-card-inner p,
+    .article-card:hover .article-card-inner h3,
+    .article-card:hover .article-card-inner h5,
+    .article-card:hover .article-card-inner span {
+      color: rgb(70, 70, 158);
+    }
+
+    .dark-theme .article-card {
+      background-color: #000000;
+      border-color: var(--color-accent);
+    }
+
+    .dark-theme .article-card-inner {
+      color: #ffffff;
+    }
+
+    .dark-theme .article-tag {
+      border-color: #ffffff;
+      color: #ffffff;
+    }
+
+    .dark-theme .article-card:hover .article-card-inner,
+    .dark-theme .article-card:hover .article-card-inner p,
+    .dark-theme .article-card:hover .article-card-inner h3,
+    .dark-theme .article-card:hover .article-card-inner h5,
+    .dark-theme .article-card:hover .article-card-inner span {
+      color: #000000;
+    }
+
+    .blog-stats-strip {
+      background-color: rgb(70, 70, 158);
+      border-radius: 20px;
+      padding: 1.6rem 1.4rem;
+      color: #ffffff;
+    }
+
+    .blog-stat-item {
+      text-align: center;
+    }
+
+    .blog-stat-number {
+      font-size: 35px;
+      font-weight: 700;
+      display: block;
+    }
+
+    .blog-stat-label {
+      font-size: 17px;
+      opacity: 0.9;
+    }
+
+    .dark-theme .blog-stats-strip {
+      background-color: #000000;
+      border: 1px solid var(--color-accent);
+    }
+
+    .blog-cta {
+      border-radius: 20px;
+      padding: 1.8rem 1.6rem;
+      background-color: rgb(70, 70, 158);
+      color: #ffffff;
+    }
+
+    .dark-theme .blog-cta {
+      background-color: #000000;
+      border: 1px solid var(--color-accent);
+      color: #ffffff;
+    }
+
+    .neighbourhood-feature {
+      position: relative;
+      border-radius: 18px;
+      overflow: hidden;
+      height: 100%;
+      min-height: 260px;
+    }
+
+    .neighbourhood-feature img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .neighbourhood-feature-overlay {
+      position: absolute;
+      inset: 0;
+      background-color: rgba(0, 0, 0, 0.45);
+    }
+
+    .neighbourhood-feature-content {
+      position: absolute;
+      left: 20px;
+      right: 20px;
+      bottom: 18px;
+      color: #ffffff;
+    }
+
+    .neighbourhood-feature-content h3 {
+      margin-bottom: 0.3rem;
+    }
+
+    .neighbourhood-feature-tags {
+      font-size: 15px;
+      opacity: 0.9;
+    }
+
+    .neighbourhood-mini {
+      display: flex;
+      gap: 10px;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid rgb(70, 70, 158);
+      padding: 0.55rem 0.7rem;
+      background-color: #ffffff;
+    }
+
+    .neighbourhood-mini-thumb {
+      width: 90px;
+      height: 70px;
+      border-radius: 10px;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .neighbourhood-mini-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .neighbourhood-mini-title {
+      font-weight: 600;
+      margin-bottom: 0.15rem;
+    }
+
+    .neighbourhood-mini-meta {
+      font-size: 15px;
+      opacity: 0.9;
+    }
+
+    .dark-theme .neighbourhood-mini {
+      background-color: #000000;
+      border-color: var(--color-accent);
+      color: #ffffff;
+    }
+
+    .launch-header-note {
+      font-size: 15px;
+      opacity: 0.9;
+    }
+
+    .launch-item {
+      display: flex;
+      gap: 16px;
+      position: relative;
+      padding: 1rem 0;
+      border-bottom: 1px solid rgba(70, 70, 158, 0.25);
+    }
+
+    .launch-date {
+      min-width: 80px;
+      text-align: right;
+    }
+
+    .launch-date span:first-child {
+      display: block;
+      font-weight: 700;
+    }
+
+    .launch-date span:last-child {
+      font-size: 15px;
+      opacity: 0.9;
+    }
+
+    .launch-line {
+      width: 2px;
+      background-color: rgb(70, 70, 158);
+      border-radius: 999px;
+    }
+
+    .launch-content {
+      flex: 1;
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .launch-thumb {
+      width: 110px;
+      height: 80px;
+      border-radius: 10px;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .launch-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .launch-project-title {
+      font-weight: 600;
+      margin-bottom: 0.2rem;
+    }
+
+    .launch-project-meta {
+      font-size: 15px;
+      opacity: 0.9;
+    }
+
+    .dark-theme .launch-item {
+      border-bottom-color: rgba(115, 187, 140, 0.6);
+    }
+
+    .dark-theme .launch-line {
+      background-color: var(--color-accent);
+    }
+
+    @media (max-width: 991.98px) {
+      .blog-hero {
+        padding-top: 40px;
+      }
+
+      .launch-item {
+        align-items: flex-start;
+      }
+
+      .launch-date {
+        text-align: left;
+        min-width: 60px;
+      }
+    }
+
+    .navbar-nav .nav-link.dropdown-toggle.active::before {
+      display: none !important;
+    }
+
+    html,
+    body {
+      font-family: "Nunito", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    .navbar-nav .nav-link::before {
+      display: none !important;
+    }
+
+    .navbar-nav .nav-link:hover::before,
+    .navbar-nav .nav-link.active::before {
+      transform: none !important;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="page-wrapper">
+    <header class="sticky-top">
+      <nav class="navbar navbar-expand-lg custom-navbar">
+        <div class="container align-items-center">
+          <a class="navbar-brand" href="#">
+            <img src="images/colored-logo[1].png" alt="Compass Housing Logo" class="navbar-logo" />
+            <span class="brand-text">Compass <br><span>Housing</span></span>
+          </a>
+
+          <div class="d-flex align-items-center ms-auto gap-2 d-lg-none">
+            <button class="theme-toggle" id="themeToggleMobile" type="button" aria-label="Toggle theme">
+              <span class="theme-label">Theme</span>
+              <span class="theme-circle">
+                <span id="themeIconMobile">☾</span>
+              </span>
+            </button>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"
+              aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+              <span class="navbar-toggler-icon"></span>
+            </button>
+          </div>
+
+          <div class="collapse navbar-collapse justify-content-end" id="mainNav">
+            <ul class="navbar-nav align-items-lg-center me-lg-3">
+              <li class="nav-item dropdown">
+                <a class="nav-link dropdown-toggle" href="#" id="modelsDropdown" role="button" data-bs-toggle="dropdown"
+                  aria-expanded="false">
+                  Home
+                </a>
+                <ul class="dropdown-menu" aria-labelledby="modelsDropdown">
+                  <li><a class="dropdown-item" href="index.html">Home 1 -
+                      Skyline Towers</a></li>
+                  <li><a class="dropdown-item" href="home2.html">Home 2 -
+                      Garden Residency</a></li>
+                </ul>
+              </li>
+
+              <li class="nav-item dropdown">
+                <a class="nav-link dropdown-toggle" href="#" id="servicesDropdown" role="button"
+                  data-bs-toggle="dropdown" aria-expanded="false">
+                  Services List
+                </a>
+                <ul class="dropdown-menu" aria-labelledby="servicesDropdown">
+                  <li><a class="dropdown-item" href="services.html">Services
+                      screen</a></li>
+                  <li><a class="dropdown-item" href="servicesdetails.html">Services Details</a></li>
+                </ul>
+              </li>
+
+              <li class="nav-item dropdown">
+                <a class="nav-link dropdown-toggle active" href="#" id="blogsDropdown" role="button"
+                  data-bs-toggle="dropdown" aria-expanded="false" style="color: rgb(70, 70, 158); font-weight: 700;">
+                  Blogs
+                </a>
+                <ul class="dropdown-menu" aria-labelledby="blogsDropdown">
+                  <li><a class="dropdown-item" href="blog.html">Blog</a></li>
+                  <li><a class="dropdown-item" href="blogdetails.html">Blog
+                      complete Details</a></li>
+                  <li><a class="dropdown-item" href="comingsoonpage.html">Coming Soon Page</a></li>
+                </ul>
+              </li>
+
+              <li class="nav-item">
+                <a class="nav-link" href="aboutus.html">About us</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="contactus.html">Contact Us</a>
+              </li>
+
+              <li class="nav-item d-lg-none mt-3">
+                <a href="getintocuh.html" class="nav-cta-btn text-center">
+                  <span>Get in touch</span>
+                </a>
+              </li>
+            </ul>
+
+            <div class="d-none d-lg-flex align-items-center gap-3 mt-3 mt-lg-0">
+              <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle theme">
+                <span class="theme-label">THEME</span>
+                <span class="theme-circle">
+                  <span id="themeIcon">☾</span>
+                </span>
+              </button>
+              <a href="getintocuh.html" class="nav-cta-btn">
+                <span>Get in touch</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="flex-grow-1">
+      <section class="blog-hero section-spacing">
+        <div class="container">
+          <div class="row g-4 align-items-center">
+            <div class="col-lg-6 blog-hero-intro">
+
+              <h1 class="mb-3">Stories, Guides & Market Insights</h1>
+              <p class="mb-4">
+                Explore practical articles on gated communities, high-rise
+                apartments and villa townships – written to
+                simplify real-estate decisions for modern families and
+                investors.
+              </p>
+
+              <div class="d-flex flex-wrap gap-2 mt-3">
+                <button type="button" class="blog-pill-filter">All
+                  topics</button>
+                <button type="button" class="blog-pill-filter">Buying
+                  guides</button>
+                <button type="button" class="blog-pill-filter">Investment
+                  tips</button>
+
+              </div>
+            </div>
+
+            <div class="col-lg-6">
+              <div class="hero-feature-img">
+                <img
+                  src="https://media.istockphoto.com/id/1393537665/photo/modern-townhouse-design.jpg?s=612x612&w=0&k=20&c=vgQesOXDRzz0UfOZxmUtE-rFe75YgA9GvkKS8eeeumE="
+                  alt="Modern apartment tower with city view" />
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-spacing">
+        <div class="container">
+          <div class="row g-4">
+            <div class="col-lg-5">
+              <h2 class="mb-2">Spotlight stories</h2>
+              <p>
+                Before you commit to a unit or step into a new micro-market, these curated reads help you see the bigger
+                picture. From pricing patterns and neighbourhood dynamics to future growth signals, they equip you
+                with context that brochures and site visits often miss.
+              </p>
+              <p>
+                Every buying decision carries long-term impact. These insights are designed to guide you before any
+                token payment or first visit—highlighting practical realities,
+                <a href="aboutus.html" class="btn-outline-soft mt-2">View all
+                  stories</a>
+            </div>
+
+            <div class="col-lg-7">
+              <div class="spotlight-item">
+                <div class="spotlight-thumb">
+                  <img
+                    src="https://images.pexels.com/photos/439391/pexels-photo-439391.jpeg?auto=compress&cs=tinysrgb&w=1200"
+                    alt="Residents relaxing in green community" />
+                </div>
+                <div>
+                  <div class="spotlight-meta">Community · 4 min read</div>
+                  <div class="spotlight-title">What to Ask Residents Before
+                    You Book</div>
+                  <p class="mb-0">
+                    Real questions that reveal maintenance culture,
+                    association rules and weekend noise levels.
+                  </p>
+                </div>
+              </div>
+
+              <div class="spotlight-item">
+                <div class="spotlight-thumb">
+                  <img
+                    src="https://images.pexels.com/photos/1571460/pexels-photo-1571460.jpeg?auto=compress&cs=tinysrgb&w=1200"
+                    alt="Minimal living room interior" />
+                </div>
+                <div>
+                  <div class="spotlight-meta">Interiors · 5 min read</div>
+                  <div class="spotlight-title">Small Living Room, Big
+                    Apartment Feel</div>
+                  <p class="mb-0">
+                    Sofa layouts, balcony integration and storage ideas that
+                    make 900 sq.ft feel generous.
+                  </p>
+                </div>
+              </div>
+
+              <div class="spotlight-item">
+                <div class="spotlight-thumb">
+                  <img
+                    src="https://images.pexels.com/photos/4386324/pexels-photo-4386324.jpeg?auto=compress&cs=tinysrgb&w=1200"
+                    alt="Couple discussing home loan" />
+                </div>
+                <div>
+                  <div class="spotlight-meta">Finance · 3 min read</div>
+                  <div class="spotlight-title">How Much Down Payment Is
+                    “Healthy”?</div>
+                  <p class="mb-0">
+                    A simple formula to balance EMI comfort, investments and
+                    emergency savings before you book.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-spacing">
+        <div class="container">
+          <div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
+            <h2 class="mb-0">Latest articles</h2>
+          </div>
+
+          <div class="row g-4">
+            <div class="col-md-4">
+              <article class="article-card">
+                <div class="article-img">
+                  <img
+                    src="https://images.pexels.com/photos/8293778/pexels-photo-8293778.jpeg?auto=compress&cs=tinysrgb&w=1200"
+                    alt="Couple reviewing site visit checklist" />
+                </div>
+                <div class="article-card-inner">
+                  <div class="article-meta">Buying guide · 6 min read</div>
+                  <h5 class="article-title">Checklist for Your First Site
+                    Visit Weekend</h5>
+                  <p class="mb-1">
+                    Compare three or more projects in one day using this
+                    practical
+                  </p>
+                  <span class="article-tag">Site visits</span>
+                </div>
+              </article>
+            </div>
+
+            <div class="col-md-4">
+              <article class="article-card">
+                <div class="article-img">
+                  <img
+                    src="https://images.pexels.com/photos/3958961/pexels-photo-3958961.jpeg?auto=compress&cs=tinysrgb&w=1200"
+                    alt="Premium clubhouse amenities" />
+                </div>
+                <div class="article-card-inner">
+                  <div class="article-meta">Investment · 5 min read</div>
+                  <h5 class="article-title">Are Clubhouse Amenities Worth the
+                    Cost?</h5>
+                  <p class="mb-1">
+                    Learn when pools, gyms and sky lounges truly add rental
+                    yield and resale value.
+                  </p>
+                  <span class="article-tag">Amenities</span>
+                </div>
+              </article>
+            </div>
+
+            <div class="col-md-4">
+              <article class="article-card">
+                <div class="article-img">
+                  <img
+                    src="https://images.pexels.com/photos/3760067/pexels-photo-3760067.jpeg?auto=compress&cs=tinysrgb&w=1200"
+                    alt="Lawyer explaining RERA documents" />
+                </div>
+                <div class="article-card-inner">
+                  <div class="article-meta">Legal basics · 4 min read</div>
+                  <h5 class="article-title">Understanding RERA in Simple
+                    Language</h5>
+                  <p class="mb-1">
+                    Decode registration numbers, promised timelines and
+                    disclosures before you sign.
+                  </p>
+                  <span class="article-tag">Regulations</span>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-spacing">
+        <div class="container">
+          <div class="blog-stats-strip" id="blogStats">
+            <div class="row g-4">
+              <div class="col-md-4">
+                <div class="blog-stat-item">
+                  <span class="blog-stat-number counter-number" data-target="350">0</span>
+                  <span class="blog-stat-label">Articles published</span>
+                </div>
+              </div>
+              <div class="col-md-4">
+                <div class="blog-stat-item">
+                  <span class="blog-stat-number counter-number" data-target="120">0</span>
+                  <span class="blog-stat-label">Neighbourhoods covered</span>
+                </div>
+              </div>
+              <div class="col-md-4">
+                <div class="blog-stat-item">
+                  <span class="blog-stat-number counter-number" data-target="28">0</span>
+                  <span class="blog-stat-label">Experts contributing</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-spacing">
+        <div class="container">
+          <div class="row g-4 align-items-center">
+            <div class="col-lg-7">
+              <div class="blog-cta">
+                <h2 class="mb-2">Get launch alerts before the hoardings go
+                  up</h2>
+                <p class="mb-2">
+                  Receive early-bird access to new towers, price-correction
+                  alerts and micro-market explainers across
+                  your favourite cities.
+                </p>
+                <p class="mb-3">
+                  We send 1–2 emails a month with clear, non-salesy breakdowns
+                  of projects, masterplans and floor plans.
+                </p>
+               
+              </div>
+            </div>
+            <div class="col-lg-5">
+              <p class="mb-2">
+                Every guide on this blog is written from real conversations
+                with buyers who are shortlisting apartments,
+                villas and plots right now.
+              </p>
+              <ul class="mb-0">
+                <li>Checklists you can screenshot and carry on site.</li>
+                <li>City-wise examples based on real ticket sizes.</li>
+                <li>Balanced view of pros and trade-offs for each option.</li>
+                <li>Maintenance costs and long-term ownership considerations</li>
+
+                <li>Rental demand and resale outlook for each micro-market</li>
+              
+
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="section-spacing">
+        <div class="container">
+          <div class="row g-4 align-items-stretch">
+            <div class="col-lg-7">
+              <div class="neighbourhood-feature">
+                <img
+                  src="https://images.pexels.com/photos/439416/pexels-photo-439416.jpeg?auto=compress&cs=tinysrgb&w=1200"
+                  alt="High-rise gated community with greenery" />
+                <div class="neighbourhood-feature-overlay"></div>
+                <div class="neighbourhood-feature-content">
+                  <h3>North Ring Road – High-Rise Cluster Snapshot</h3>
+                  <p class="mb-1">
+                    Compare three popular gated communities across sunlight,
+                    tower spacing and clubhouse density.
+                  </p>
+                  <div class="neighbourhood-feature-tags">
+                    Avg ticket: 1.1–1.4 Cr · Family-first · 3BHK heavy
+                    inventory
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-lg-5 d-flex flex-column gap-3">
+              <div class="neighbourhood-mini">
+                <div class="neighbourhood-mini-thumb">
+                  <img
+                    src="https://images.pexels.com/photos/1396122/pexels-photo-1396122.jpeg?auto=compress&cs=tinysrgb&w=1200"
+                    alt="Row of modern villas" />
+                </div>
+                <div>
+                  <div class="neighbourhood-mini-title">Villa belts on the
+                    East Corridor</div>
+                  <div class="neighbourhood-mini-meta">
+                    Understand plot sizes, typical setbacks and monthly
+                    maintenance in villa-only communities.
+                  </div>
+                </div>
+              </div>
+
+              <div class="neighbourhood-mini">
+                <div class="neighbourhood-mini-thumb">
+                  <img
+                    src="https://images.pexels.com/photos/1571458/pexels-photo-1571458.jpeg?auto=compress&cs=tinysrgb&w=1200"
+                    alt="Skyline of mid-rise apartments" />
+                </div>
+                <div>
+                  <div class="neighbourhood-mini-title">Mid-rise pockets near
+                    IT parks</div>
+                  <div class="neighbourhood-mini-meta">
+                    Where rental demand is strong, parking is tight and 2.5BHK
+                    layouts make the most sense.
+                  </div>
+                </div>
+              </div>
+
+              <div class="neighbourhood-mini">
+                <div class="neighbourhood-mini-thumb">
+                  <img
+                    src="https://images.pexels.com/photos/439391/pexels-photo-439391.jpeg?auto=compress&cs=tinysrgb&w=1200"
+                    alt="Family walking in community garden" />
+                </div>
+                <div>
+                  <div class="neighbourhood-mini-title">Green-townships on the
+                    Outer Belt</div>
+                  <div class="neighbourhood-mini-meta">
+                    Larger campuses with schools, retail streets and 10+ year
+                    livability track record.
+                  </div>
+                </div>
+              </div>
+              <div class="neighbourhood-mini">
+                <div class="neighbourhood-mini-thumb">
+                  <img
+                    src="https://images.pexels.com/photos/1396122/pexels-photo-1396122.jpeg?auto=compress&cs=tinysrgb&w=1200"
+                    alt="Row of modern villas" />
+                </div>
+                <div>
+                  <div class="neighbourhood-mini-title">Emerging villa zones along the East Corridor
+                  </div>
+                  <div class="neighbourhood-mini-meta">
+                    Get clarity on standard plot dimensions, internal road layouts
+                  </div>
+                </div>
+              </div>
+              <div class="neighbourhood-mini">
+                <div class="neighbourhood-mini-thumb">
+                  <img
+                    src="https://images.pexels.com/photos/1571458/pexels-photo-1571458.jpeg?auto=compress&cs=tinysrgb&w=1200"
+                    alt="Skyline of mid-rise apartments" />
+                </div>
+                <div>
+                  <div class="neighbourhood-mini-title">East Corridor Villa Communities</div>
+                  <div class="neighbourhood-mini-meta">
+                    Explore how villa layouts vary by location, what to expect in terms of privacy
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-spacing">
+        <div class="container">
+          <div class="d-flex flex-wrap justify-content-between align-items-end mb-3 gap-2">
+            <div>
+              <h2 class="mb-1">Launch calendar</h2>
+              <p class="launch-header-note mb-0">
+                A quick look at interesting launches and second phases our
+                team is tracking this quarter.
+              </p>
+            </div>
+            <a href="servicesdetails.html" class="btn-outline-soft">View all
+              upcoming launches</a>
+          </div>
+
+          <div class="launch-item">
+            <div class="launch-date">
+              <span>Jan</span>
+              <span>Phase 2</span>
+            </div>
+            <div class="launch-line"></div>
+            <div class="launch-content">
+              <div class="launch-thumb">
+                <img
+                  src="https://images.pexels.com/photos/439416/pexels-photo-439416.jpeg?auto=compress&cs=tinysrgb&w=1200"
+                  alt="New tower launch" />
+              </div>
+              <div>
+                <div class="launch-project-title">Skyline Vista – Tower E &
+                  F</div>
+                <div class="launch-project-meta">
+                  2 &amp; 3 BHK high-rise homes overlooking the central
+                  podium. Early-bird pricing open for corner
+                  units.
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="launch-item">
+            <div class="launch-date">
+              <span>Feb</span>
+              <span>Pre-launch</span>
+            </div>
+            <div class="launch-line"></div>
+            <div class="launch-content">
+              <div class="launch-thumb">
+                <img
+                  src="https://images.pexels.com/photos/323780/pexels-photo-323780.jpeg?auto=compress&cs=tinysrgb&w=1200"
+                  alt="Lake view apartments" />
+              </div>
+              <div>
+                <div class="launch-project-title">Lakefront Residences</div>
+                <div class="launch-project-meta">
+                  Mid-rise blocks around a man-made lake with walking tracks
+                  and retail plaza on the ground level.
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="launch-item">
+            <div class="launch-date">
+              <span>Mar</span>
+              <span>New block</span>
+            </div>
+            <div class="launch-line"></div>
+            <div class="launch-content">
+              <div class="launch-thumb">
+                <img
+                  src="https://images.pexels.com/photos/2102587/pexels-photo-2102587.jpeg?auto=compress&cs=tinysrgb&w=1200"
+                  alt="Township aerial view" />
+              </div>
+              <div>
+                <div class="launch-project-title">Garden City Township –
+                  Orchard Block</div>
+                <div class="launch-project-meta">
+                  Larger 3BHK formats overlooking internal parks; ideal for
+                  end-users planning to move in 2–3 years.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="row gy-4 footer-top">
+          <div class="col-lg-4">
+            <h4 class="footer-heading">Compass Housing</h4>
+
+            <div id="footerCarousel" class="carousel slide footer-carousel" data-bs-ride="carousel">
+              <div class="carousel-inner">
+                <div class="carousel-item active">
+                  <img src="https://images.pexels.com/photos/32870/pexels-photo.jpg?auto=compress&cs=tinysrgb&w=1200"
+                    class="d-block w-100" alt="Luxury residential tower at sunset" />
+                  <div class="carousel-caption d-none d-md-block">
+                    <small>Skyline Towers – City View Homes</small>
+                  </div>
+                </div>
+                <div class="carousel-item">
+                  <img
+                    src="https://images.pexels.com/photos/259588/pexels-photo-259588.jpeg?auto=compress&cs=tinysrgb&w=1200"
+                    class="d-block w-100" alt="Modern villa with pool" />
+                  <div class="carousel-caption d-none d-md-block">
+                    <small>Lakeview Villas – Resort Style Living</small>
+                  </div>
+                </div>
+                <div class="carousel-item">
+                  <img
+                    src="https://images.pexels.com/photos/1115804/pexels-photo-1115804.jpeg?auto=compress&cs=tinysrgb&w=1200"
+                    class="d-block w-100" alt="Green community park" />
+                  <div class="carousel-caption d-none d-md-block">
+                    <small>Greenfield Residences – Family Parks</small>
+                  </div>
+                </div>
+              </div>
+              <button class="carousel-control-prev" type="button" data-bs-target="#footerCarousel" data-bs-slide="prev">
+                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Previous</span>
+              </button>
+              <button class="carousel-control-next" type="button" data-bs-target="#footerCarousel" data-bs-slide="next">
+                <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Next</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="col-6 col-lg-2">
+            <h4 class="footer-heading">Pages</h4>
+            <ul class="footer-links">
+              <li><a href="index.html">Home 1</a></li>
+              <li><a href="home2.html">Home 2</a></li>
+              <li><a href="aboutus.html">About us</a></li>
+              <li><a href="services.html">Services</a></li>
+              <li><a href="blog.html">Pricing</a></li>
+              <li><a href="aboutus.html">Portfolio</a></li>
+            </ul>
+          </div>
+
+          <div class="col-6 col-lg-2">
+            <h4 class="footer-heading">Utility Pages</h4>
+            <ul class="footer-links">
+              <li><a href="#">Style Guide</a></li>
+              <li><a href="#">404 Not Found</a></li>
+              <li><a href="#">Password Protected</a></li>
+              <li><a href="#">Licensing</a></li>
+              <li><a href="#">Changelog</a></li>
+            </ul>
+          </div>
+
+          <div class="col-lg-4">
+            <h4 class="footer-heading">Subscribe</h4>
+            <p class="footer-text mb-2">
+              Get alerts on new towers, gated communities, launch offers and
+              price
+              updates in your favourite locations.
+            </p>
+            <form class="footer-subscribe-form" action="#" method="post">
+              <input type="email" class="footer-subscribe-input" placeholder="Enter your email here" required />
+              <button type="submit" class="footer-subscribe-btn">
+                Subscribe
+              </button>
+            </form>
+          </div>
+        </div>
+
+        <div class="footer-bottom mt-3">
+          <p>Copyright © Designed by Compass.com</p>
+          <p>Contact Us: +01 234 567 89</p>
+          <p>Address: PV Tanglewood St, Airport, MS 86000</p>
+          <div class="footer-socials">
+            <a href="#" class="footer-social">F</a>
+            <a href="#" class="footer-social">I</a>
+            <a href="#" class="footer-social">B</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const deskToggle = document.getElementById("themeToggle");
+      const deskIcon = document.getElementById("themeIcon");
+      const mobToggle = document.getElementById("themeToggleMobile");
+      const mobIcon = document.getElementById("themeIconMobile");
+      const THEME_KEY = "compass-theme";
+
+      function isDark() {
+        return root.classList.contains("dark-theme");
+      }
+
+      function updateIcons() {
+        const symbol = isDark() ? "☀" : "☾";
+        if (deskIcon) deskIcon.textContent = symbol;
+        if (mobIcon) mobIcon.textContent = symbol;
+      }
+
+      function applyTheme(theme) {
+        if (theme === "dark") {
+          root.classList.add("dark-theme");
+        } else {
+          root.classList.remove("dark-theme");
+        }
+        updateIcons();
+      }
+
+      function toggleTheme() {
+        const makeDark = !isDark();
+        applyTheme(makeDark ? "dark" : "light");
+        localStorage.setItem(THEME_KEY, makeDark ? "dark" : "light");
+      }
+
+      if (deskToggle) deskToggle.addEventListener("click", toggleTheme);
+      if (mobToggle) mobToggle.addEventListener("click", toggleTheme);
+
+      const savedTheme = localStorage.getItem(THEME_KEY) || "light";
+      applyTheme(savedTheme);
+
+      const counters = document.querySelectorAll(".counter-number");
+      const statsSection = document.getElementById("blogStats");
+      let countersStarted = false;
+
+      function startCounters() {
+        if (countersStarted) return;
+        countersStarted = true;
+        counters.forEach((counter) => {
+          const target = parseInt(counter.getAttribute("data-target"), 10);
+          let current = 0;
+          const duration = 1500;
+          const startTime = performance.now();
+
+          function updateCounter(now) {
+            const elapsed = now - startTime;
+            const progress = Math.min(elapsed / duration, 1);
+            current = Math.floor(progress * target);
+            counter.textContent = current + (target >= 100 ? "+" : "");
+            if (progress < 1) {
+              requestAnimationFrame(updateCounter);
+            } else {
+              counter.textContent = target + (target >= 100 ? "+" : "");
+            }
+          }
+          requestAnimationFrame(updateCounter);
+        });
+      }
+
+      if ("IntersectionObserver" in window && statsSection) {
+        const observer = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              startCounters();
+              observer.disconnect();
+            }
+          });
+        }, { threshold: 0.3 });
+        observer.observe(statsSection);
+      } else if (statsSection) {
+        startCounters();
+      }
+    })();
+  </script>
+    <script>
+    (function () {
+      var saved = localStorage.getItem("compass-theme");
+      if (saved === "dark") {
+        document.documentElement.classList.add("dark-theme");
+      }
+    })();
+  </script>
+</body>
+
+</html>

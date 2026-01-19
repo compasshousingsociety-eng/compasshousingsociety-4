@@ -1,0 +1,1482 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <title>Compass Housing - About Us</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet" />
+
+  <script>
+    (function () {
+      var saved = localStorage.getItem("compass-theme");
+      if (saved === "dark") {
+        document.documentElement.classList.add("dark-theme");
+      }
+    })();
+  </script>
+
+  <style>
+    :root {
+      --color-bg: #ffffff;
+      --color-text: rgb(70, 70, 158);
+      --color-accent: #73bb8c;
+      --transition-fast: 0.25s ease;
+    }
+
+    .dark-theme {
+      --color-bg: #000000;
+      --color-text: #ffffff;
+      --color-accent: #73bb8c;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Nunito";
+      color: var(--color-text);
+      scroll-behavior: smooth;
+      background-color: var(--color-bg);
+      /* REQUIRED */
+    }
+
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background-image: url("images/transparent-logo-1.png");
+      background-repeat: no-repeat;
+      background-position: center;
+      background-size: 570px auto;
+      opacity: 0.10;
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    .dark-theme body::before {
+      opacity: 0.08;
+      filter: brightness(1.25) contrast(1.1);
+    }
+
+
+    .page-wrapper {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      transition: background-color var(--transition-fast), color var(--transition-fast);
+    }
+
+
+    .dark-theme .about-hero-card {
+      background-color: var(--color-bg);
+      border: 2px solid var(--color-accent);
+    }
+
+    .dark-theme .about-mission-wrap {
+      background-color: var(--color-bg);
+      border: 2px solid var(--color-accent);
+    }
+
+    /* TYPOGRAPHY */
+    h1 {
+      font-size: 45px;
+      font-weight: 700;
+    }
+
+    h2 {
+      font-size: 35px;
+      font-weight: 600;
+    }
+
+    h3 {
+      font-size: 23px;
+      font-weight: 600;
+    }
+
+    h4,
+    h5,
+    h6 {
+      font-size: 19px;
+      font-weight: 600;
+    }
+
+    span,
+    p,
+    li {
+      font-size: 17px;
+    }
+
+    .section-spacing {
+      padding: 50px 0;
+    }
+
+    .custom-navbar {
+      background-color: var(--color-accent);
+      border-bottom: 1px solid var(--color-accent);
+      transition: background-color var(--transition-fast), border-color var(--transition-fast);
+    }
+
+    .dark-theme .custom-navbar {
+      background-color: #000000;
+      border-bottom-color: var(--color-accent);
+    }
+
+    .navbar-brand {
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      font-size: 18px;
+      text-transform: uppercase;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .navbar-logo {
+      height: 50px;
+      width: 50px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid #ffffff;
+      background-color: #ffffff;
+    }
+
+    .brand-text span {
+      color: var(--color-text);
+      transition: color var(--transition-fast);
+    }
+
+    .dark-theme .brand-text span {
+      color: var(--color-accent);
+    }
+
+    .navbar-nav .nav-link {
+      font-size: 17px;
+      font-weight: 500;
+      padding: 0.35rem 0.85rem;
+      color: #ffffff;
+      position: relative;
+      text-decoration: none;
+      transition: color var(--transition-fast);
+    }
+
+    .navbar-nav .nav-link::before {
+      content: "";
+      position: absolute;
+      left: 0.85rem;
+      right: 0.85rem;
+      bottom: 0.1rem;
+      height: 2px;
+      border-radius: 999px;
+      background: #ffffff;
+      transform: scaleX(0);
+      transform-origin: center;
+      transition: transform var(--transition-fast);
+    }
+
+    .navbar-nav .nav-link:hover,
+    .navbar-nav .nav-link.active {
+      color: var(--color-text);
+    }
+
+    .navbar-nav .nav-link:hover::before,
+    .navbar-nav .nav-link.active::before {
+      transform: scaleX(1);
+    }
+
+    .dropdown-menu {
+      border-radius: 14px;
+      border: 1px solid var(--color-accent);
+      padding: 0.4rem;
+      background-color: var(--color-bg);
+      animation: fadeUp 0.25s ease-out both;
+    }
+
+    .dark-theme .dropdown-menu {
+      background-color: #000000;
+      border-color: var(--color-accent);
+    }
+
+    .dropdown-item {
+      font-size: 16px;
+      color: var(--color-text);
+    }
+
+    .dark-theme .dropdown-item {
+      color: #ffffff;
+    }
+
+    .dropdown-item:hover {
+      background-color: var(--color-accent);
+      color: #ffffff;
+    }
+
+    .navbar .dropdown-toggle::after {
+      display: inline-block;
+      margin-left: 0.25rem;
+      vertical-align: 0.08em;
+      content: "\25BE";
+      border: 0;
+      font-size: 0.7em;
+    }
+
+    .nav-cta-btn {
+      border-radius: 999px;
+      padding: 0.5rem 1.25rem;
+      font-size: 17px;
+      font-weight: 500;
+      border: 1px solid var(--color-text);
+      background-color: var(--color-text);
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      text-decoration: none;
+      transition: background-color var(--transition-fast), color var(--transition-fast),
+        border-color var(--transition-fast), transform var(--transition-fast);
+      white-space: nowrap;
+    }
+
+    .nav-cta-btn:hover {
+      background-color: #ffffff;
+      color: var(--color-text);
+      border-color: var(--color-text);
+      transform: translateY(-1px);
+    }
+
+    .dark-theme .nav-cta-btn {
+      border-color: #ffffff;
+      background-color: #ffffff;
+      color: #000000;
+    }
+
+    .dark-theme .nav-cta-btn:hover {
+      background-color: #000000;
+      color: #ffffff;
+      border-color: #ffffff;
+    }
+
+    .navbar-toggler {
+      border: 1px solid #ffffff;
+      padding: 9px 10px;
+      border-radius: 12px;
+      background-color: transparent;
+    }
+
+    .navbar-toggler:focus {
+      box-shadow: none;
+    }
+
+    .navbar-toggler-icon {
+      background-image: none;
+      width: 1.5rem;
+      height: 1.5rem;
+      position: relative;
+      border-top: 2px solid var(--color-text);
+      border-radius: 0;
+    }
+
+    .navbar-toggler-icon::before,
+    .navbar-toggler-icon::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background-color: var(--color-text);
+      border-radius: 999px;
+    }
+
+    .navbar-toggler-icon::before {
+      top: 0.3rem;
+    }
+
+    .navbar-toggler-icon::after {
+      bottom: 0.3rem;
+    }
+
+    @keyframes slideFromLeft {
+      from {
+        opacity: 0;
+        transform: translateX(-16px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    .navbar-collapse.show .navbar-nav {
+      animation: slideFromLeft 0.25s ease-out;
+    }
+
+    .theme-toggle {
+      border: 1px solid var(--color-text);
+      background-color: var(--color-text);
+      color: var(--color-bg);
+      border-radius: 999px;
+      padding: 0.25rem 0.6rem 0.25rem 0.9rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      cursor: pointer;
+      transition: background-color var(--transition-fast), color var(--transition-fast),
+        border-color var(--transition-fast), transform var(--transition-fast);
+      white-space: nowrap;
+    }
+
+    .theme-toggle:hover {
+      transform: translateY(-1px);
+      border-color: var(--color-accent);
+    }
+
+    .theme-label {
+      white-space: nowrap;
+      text-transform: lowercase;
+    }
+
+    .theme-circle {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background-color: var(--color-accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .theme-circle span {
+      font-size: 15px;
+      line-height: 1;
+      color: var(--color-text);
+    }
+
+    .dark-theme .theme-toggle {
+      background-color: var(--color-accent);
+      color: #ffffff;
+    }
+
+    .dark-theme .theme-circle {
+      background-color: var(--color-bg);
+    }
+
+    .site-footer {
+      background-color: var(--color-accent);
+      color: #ffffff;
+      padding: 50px 0 30px;
+      transition: background-color var(--transition-fast), color var(--transition-fast);
+      margin-top: auto;
+    }
+
+    .dark-theme .site-footer {
+      background-color: #000000;
+      border-top: 1px solid var(--color-accent);
+    }
+
+    .footer-top {
+      padding-bottom: 20px;
+      border-bottom: 1px solid #ffffff;
+      margin-bottom: 20px;
+    }
+
+    .footer-heading {
+      font-size: 19px;
+      font-weight: 700;
+      margin-bottom: 0.75rem;
+    }
+
+    .footer-text {
+      opacity: 0.9;
+      max-width: 320px;
+    }
+
+    .footer-links {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .footer-links li+li {
+      margin-top: 0.4rem;
+    }
+
+    .footer-links a {
+      color: #ffffff;
+      text-decoration: none;
+      opacity: 0.9;
+    }
+
+    .footer-links a:hover {
+      opacity: 1;
+      text-decoration: underline;
+    }
+
+    .footer-subscribe-form {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: nowrap;
+    }
+
+    .footer-subscribe-input {
+      flex: 1;
+      border-radius: 999px;
+      border: 1px solid var(--color-accent);
+      padding: 0.45rem 0.9rem;
+      background-color: #ffffff;
+      color: rgb(70, 70, 158);
+      outline: none;
+    }
+
+    .footer-subscribe-input::placeholder {
+      color: rgb(70, 70, 158);
+      opacity: 0.8;
+    }
+
+    .footer-subscribe-btn {
+      border-radius: 999px;
+      border: 1px solid rgb(70, 70, 158);
+      background-color: rgb(70, 70, 158);
+      color: #ffffff;
+      padding: 0.45rem 1.1rem;
+      font-size: 15px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .footer-subscribe-btn:hover {
+      background-color: #ffffff;
+      color: rgb(70, 70, 158);
+      border-color: rgb(70, 70, 158);
+    }
+
+    .dark-theme .footer-subscribe-btn {
+      background-color: var(--color-accent);
+      border-color: var(--color-accent);
+      color: #000000;
+    }
+
+    .dark-theme .footer-subscribe-btn:hover {
+      background-color: #000000;
+      color: #ffffff;
+      border-color: #ffffff;
+    }
+
+    .dark-theme .footer-subscribe-input {
+      background-color: #000000;
+      color: #ffffff;
+      border-color: var(--color-accent);
+    }
+
+    .dark-theme .footer-subscribe-input::placeholder {
+      color: #ffffff;
+      opacity: 0.8;
+    }
+
+    .footer-bottom {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    @media (min-width: 768px) {
+      .footer-bottom {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+      }
+    }
+
+    .footer-bottom p {
+      margin: 0;
+      font-size: 17px;
+    }
+
+    .footer-socials {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .footer-social {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 1px solid #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      text-decoration: none;
+      color: #ffffff;
+      transition: background-color var(--transition-fast), color var(--transition-fast),
+        transform var(--transition-fast);
+    }
+
+    .footer-social:hover {
+      background-color: #ffffff;
+      color: rgb(70, 70, 158);
+      transform: translateY(-1px);
+    }
+
+    .footer-carousel {
+      max-width: 320px;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.6);
+      margin-top: 0.75rem;
+    }
+
+    .footer-carousel img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+    }
+
+    .footer-carousel .carousel-caption {
+      background-color: rgba(70, 70, 158, 0.4);
+      border-radius: 12px;
+      padding: 0.35rem 0.6rem;
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(16px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media (max-width: 575.98px) {
+      .footer-subscribe-form {
+        flex-direction: column;
+      }
+
+      .footer-subscribe-btn {
+        width: 100%;
+        text-align: center;
+      }
+
+      .nav-cta-btn {
+        padding: 0.35rem 0.9rem;
+        font-size: 14px;
+      }
+    }
+
+
+
+    .badge-soft-accent {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
+      background-color: #73bb8c;
+      color: rgb(70, 70, 158);
+      font-weight: 600;
+      animation: fadeUp 0.6s ease-out;
+    }
+
+    .badge-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background-color: rgb(70, 70, 158);
+    }
+
+    /* HERO LAYOUT */
+    .about-hero-card {
+      background-color: var(--color-accent);
+      border-radius: 22px;
+      padding: 2rem 2rem 1.7rem;
+      color: #ffffff;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.18);
+      animation: fadeUp 0.7s ease-out;
+    }
+
+    .about-hero-card h1 {
+      color: #ffffff;
+    }
+
+    .about-hero-card p {
+      color: #f8fdfb;
+      max-width: 32rem;
+    }
+
+    .about-hero-meta {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-top: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .about-hero-avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background-color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      color: rgb(70, 70, 158);
+    }
+
+    .about-hero-meta small {
+      display: block;
+      line-height: 1.2;
+    }
+
+    .about-hero-image {
+      position: absolute;
+      right: 1.5rem;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 220px;
+      max-width: 40%;
+      border-radius: 18px;
+      overflow: hidden;
+      background-color: #ffffff;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.25);
+    }
+
+    .about-hero-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+
+
+    .about-hero-right {
+      animation: fadeUp 0.75s ease-out;
+    }
+
+    .about-hero-right p {
+      max-width: 28rem;
+    }
+
+    .about-stats-row {
+      margin-top: 1.5rem;
+    }
+
+    .about-stat-card {
+      background-color: #ffffff;
+      border-radius: 18px;
+      padding: 1rem 1.1rem;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
+      height: 100%;
+      transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+    }
+
+    .about-stat-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.12);
+    }
+
+    .about-stat-number {
+      font-size: 23px;
+      font-weight: 700;
+      color: rgb(70, 70, 158);
+      margin-bottom: 0.15rem;
+    }
+
+    .about-stat-label {
+      font-weight: 600;
+    }
+
+    .about-stat-text {
+      font-size: 15px;
+      margin-top: 0.25rem;
+    }
+
+    .dark-theme .about-stat-card {
+      background-color: #000000;
+      border: 1px solid var(--color-accent);
+    }
+
+    /* MISSION / MODEL */
+    .about-mission-wrap {
+      background-color: var(--color-accent);
+      border-radius: 26px;
+      padding: 2rem 1.8rem;
+      color: #ffffff;
+    }
+
+    .about-mission-wrap h2 {
+      color: #ffffff;
+    }
+
+    .about-mission-wrap p {
+      color: #f8fdfb;
+    }
+
+    .about-mission-label {
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 0.4rem;
+    }
+
+    .about-mission-list {
+      list-style: none;
+      padding: 0;
+      margin: 1rem 0 0;
+    }
+
+    .about-mission-list li+li {
+      margin-top: 0.4rem;
+    }
+
+    .about-mission-list li::before {
+      content: "•";
+      margin-right: 0.4rem;
+    }
+
+    .about-mission-badges span {
+      display: inline-block;
+      border-radius: 999px;
+      padding: 0.2rem 0.8rem;
+      font-size: 14px;
+      margin-right: 0.4rem;
+      margin-top: 0.45rem;
+      color: var(--color-text);
+      font-weight: bold;
+    }
+
+    .about-mission-image-wrap {
+      border-radius: 22px;
+      overflow: hidden;
+      position: relative;
+      min-height: 260px;
+    }
+
+    .about-mission-image-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .about-mission-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(0, 0, 0, 0.6), transparent);
+    }
+
+    .about-mission-tag {
+      position: absolute;
+      left: 16px;
+      bottom: 16px;
+      background-color: #ffffff;
+      color: rgb(70, 70, 158);
+      font-size: 15px;
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+
+    /* TEAM */
+    .about-team-heading {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+
+    .about-team-heading p {
+      max-width: 520px;
+      margin: 0.5rem auto 0;
+    }
+
+    .about-team-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.6rem;
+    }
+
+    .about-team-card {
+      background-color: #ffffff;
+      border-radius: 20px;
+      padding: 1.2rem 1.2rem 1.1rem;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.1);
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+    }
+
+    .navbar-nav .nav-link.active,
+    .navbar-nav .nav-link.show {
+      color: var(--color-text) !important;
+    }
+
+    .about-team-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.14);
+    }
+
+    .about-team-photo {
+      border-radius: 16px;
+      overflow: hidden;
+      aspect-ratio: 4 / 5;
+      background-color: #dfe6ff;
+    }
+
+    .about-team-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .about-team-name {
+      font-weight: 700;
+    }
+
+    .about-team-role {
+      font-size: 15px;
+      opacity: 0.85;
+    }
+
+    .about-team-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+    }
+
+    .about-team-socials {
+      display: flex;
+      gap: 0.45rem;
+    }
+
+    .about-team-socials button {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: none;
+      background-color: rgba(70, 70, 158, 0.1);
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color var(--transition-fast), color var(--transition-fast), transform var(--transition-fast);
+    }
+
+    .about-team-socials button:hover {
+      background-color: rgb(70, 70, 158);
+      color: #ffffff;
+      transform: translateY(-2px);
+    }
+
+    .dark-theme .about-team-card {
+      background-color: #000000;
+      border: 1px solid var(--color-accent);
+    }
+
+    /* CTA */
+    .about-cta-wrap {
+      background-color: rgb(70, 70, 158);
+      border-radius: 22px;
+      padding: 1.8rem 1.6rem;
+      color: #ffffff;
+    }
+
+    .about-cta-wrap h2 {
+      color: #ffffff;
+    }
+
+    .about-cta-btn {
+      border-radius: 999px;
+      padding: 0.7rem 1.6rem;
+      border: 1px solid var(--color-accent);
+      background-color: var(--color-accent);
+      color: #ffffff;
+      font-size: 17px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background-color var(--transition-fast), color var(--transition-fast),
+        border-color var(--transition-fast), transform var(--transition-fast);
+    }
+
+    .about-cta-btn:hover {
+      background-color: var(--color-bg);
+      color: var(--color-accent);
+      border-color: var(--color-accent);
+      transform: translateY(-1px);
+    }
+
+    .dark-theme .about-cta-wrap {
+      background-color: #000000;
+      border: 1px solid var(--color-accent);
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 991.98px) {
+      .about-hero-image {
+        position: static;
+        transform: none;
+        width: 100%;
+        max-width: 320px;
+        margin-top: 1.2rem;
+      }
+
+      .about-hero-card {
+        padding: 1.7rem 1.5rem;
+      }
+
+      .about-team-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .about-mission-wrap {
+        margin-bottom: 1.3rem;
+      }
+    }
+
+    @media (max-width: 767.98px) {
+      .about-team-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .about-mission-wrap {
+        border-radius: 18px;
+      }
+    }
+
+    .navbar-nav .nav-link.active::before {
+      transform: scaleX(0) !important;
+    }
+
+
+    html,
+    body {
+      font-family: "Nunito", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    .navbar-nav .nav-link::before {
+      display: none !important;
+    }
+
+    .navbar-nav .nav-link:hover::before,
+    .navbar-nav .nav-link.active::before {
+      transform: none !important;
+    }
+
+    .navbar-nav .nav-link:hover {
+      color: var(--color-text) !important;
+    }
+
+
+    .navbar-nav .nav-link.active {
+      color: var(--color-text);
+    }
+
+    .dropdown-item:hover {
+      color: var(--color-text) !important;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="page-wrapper">
+    <header class="sticky-top">
+      <nav class="navbar navbar-expand-lg custom-navbar">
+        <div class="container align-items-center">
+          <a class="navbar-brand" href="#">
+            <img src="images/colored-logo[1].png" alt="Compass Housing Logo" class="navbar-logo" />
+            <span class="brand-text">Compass <br><span>Housing</span></span>
+          </a>
+
+          <div class="d-flex align-items-center ms-auto gap-2 d-lg-none">
+            <button class="theme-toggle" id="themeToggleMobile" type="button" aria-label="Toggle theme">
+              <span class="theme-label">Theme</span>
+              <span class="theme-circle">
+                <span id="themeIconMobile">☾</span>
+              </span>
+            </button>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"
+              aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+              <span class="navbar-toggler-icon"></span>
+            </button>
+          </div>
+
+          <div class="collapse navbar-collapse justify-content-end" id="mainNav">
+            <ul class="navbar-nav align-items-lg-center me-lg-3">
+              <li class="nav-item dropdown">
+                <a class="nav-link dropdown-toggle" href="#" id="modelsDropdown" role="button" data-bs-toggle="dropdown"
+                  aria-expanded="false">
+                  Home
+                </a>
+                <ul class="dropdown-menu" aria-labelledby="modelsDropdown">
+                  <li><a class="dropdown-item" href="index.html">Home 1 - Skyline Towers</a></li>
+                  <li><a class="dropdown-item" href="home2.html">Home 2 - Garden Residency</a></li>
+                </ul>
+              </li>
+
+              <li class="nav-item dropdown">
+                <a class="nav-link dropdown-toggle" href="#" id="servicesDropdown" role="button"
+                  data-bs-toggle="dropdown" aria-expanded="false">
+                  Services List
+                </a>
+                <ul class="dropdown-menu" aria-labelledby="servicesDropdown">
+                  <li><a class="dropdown-item" href="services.html">Services screen</a></li>
+                  <li><a class="dropdown-item" href="servicesdetails.html">Services Details</a></li>
+                </ul>
+              </li>
+
+              <li class="nav-item dropdown">
+                <a class="nav-link dropdown-toggle" href="#" id="blogsDropdown" role="button" data-bs-toggle="dropdown"
+                  aria-expanded="false">
+                  Blogs
+                </a>
+                <ul class="dropdown-menu" aria-labelledby="blogsDropdown">
+                  <li><a class="dropdown-item" href="blog.html">Blog </a></li>
+                  <li><a class="dropdown-item" href="blogdetails.html">Blog complete Details</a></li>
+                  <li><a class="dropdown-item" href="comingsoonpage.html">Coming Soon Page</a></li>
+                </ul>
+              </li>
+
+              <li class="nav-item">
+                <a class="nav-link active" href="aboutus.html">About us</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="contactus.html">Contact Us</a>
+              </li>
+
+              <li class="nav-item d-lg-none mt-3">
+                <a href="getintocuh.html" class="nav-cta-btn text-center">
+                  <span>Get in touch</span>
+                </a>
+              </li>
+            </ul>
+
+            <div class="d-none d-lg-flex align-items-center gap-3 mt-3 mt-lg-0">
+              <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle theme">
+                <span class="theme-label">THEME</span>
+                <span class="theme-circle">
+                  <span id="themeIcon">☾</span>
+                </span>
+              </button>
+              <a href="getintocuh.html" class="nav-cta-btn">
+                <span>Get in touch</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="flex-grow-1">
+
+      <section class="section-spacing">
+        <div class="container">
+          <div class="row g-4 align-items-center">
+            <div class="col-lg-7">
+              <div class="about-hero-card">
+
+                <h1 class="mb-3">Buy, rent or sell with a neighbourhood-first partner</h1>
+                <p class="mb-2">
+                  Compass Housing is a dedicated real-estate advisory helping families, professionals and investors
+                  navigate new launches, resale apartments and gated community rentals with clarity
+                </p>
+                <p class="mb-0">
+                  We combine detailed market data with on-ground visits so your final decision is based on sunlight,
+                  sound, commute and long-term livability—not just brochure renders
+                </p>
+                <p class="mb-0">
+                  4.9/5 average rating from home buyers,Over 1,200 transactions guided in the last five years
+                </p>
+
+
+
+              </div>
+            </div>
+
+            <div class="col-lg-5 about-hero-right">
+              <h3 class="mb-2">Why buyers work with us</h3>
+              <p>
+                We guide you from first site visit to final handover
+              </p>
+
+              <div class="row g-3 about-stats-row">
+                <div class="col-sm-6">
+                  <div class="about-stat-card">
+                    <div class="about-stat-number">200+</div>
+                    <div class="about-stat-label">projects evaluated yearly</div>
+                    <p class="about-stat-text mb-0">
+                      High-rise towers, villa communities and plotted townships across fast-growing corridors.
+                    </p>
+                  </div>
+                </div>
+                <div class="col-sm-6">
+                  <div class="about-stat-card">
+                    <div class="about-stat-number">98%</div>
+                    <div class="about-stat-label">client satisfaction</div>
+                    <p class="about-stat-text mb-0">
+                      Repeat referrals from families who moved in years ago and still call us for advice.
+                    </p>
+                  </div>
+                </div>
+                <div class="col-sm-6">
+                  <div class="about-stat-card">
+                    <div class="about-stat-number">1.8M+</div>
+                    <div class="about-stat-label">sq.ft. guided</div>
+                    <p class="about-stat-text mb-0">
+                      Across ready-to-move homes, under-construction towers and land for future villas.
+                    </p>
+                  </div>
+                </div>
+                <div class="col-sm-6">
+                  <div class="about-stat-card">
+                    <div class="about-stat-number">20+</div>
+                    <div class="about-stat-label">city micro-markets</div>
+                    <p class="about-stat-text mb-0">
+                      From IT corridors to calm peripheral townships with schools and retail built-in.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-spacing">
+        <div class="container">
+          <div class="row g-4 align-items-stretch">
+            <div class="col-lg-6">
+              <div class="about-mission-wrap h-100">
+                <!-- <div class="about-mission-label">Our mission</div> -->
+                <h2 class="mb-2">To make every housing decision feel informed and calm</h2>
+                <p class="mb-3">
+                  Real-estate is often the largest cheque a family will ever sign. We reduce noise and pressure by
+                  showing you exact trade-offs: tower distance, traffic at peak hours, association rules and long-term
+                  maintenance costs
+                </p>
+
+
+                <div class="about-mission-badges mt-2">
+                  <span>Buyer-first advisory</span>
+                  <span>Transparent fee structure</span>
+                  <!-- <span>RERA-aware guidance</span> -->
+                </div>
+              </div>
+            </div>
+
+            <div class="col-lg-6">
+              <div class="about-mission-image-wrap">
+                <img
+                  src="https://images.pexels.com/photos/4386324/pexels-photo-4386324.jpeg?auto=compress&cs=tinysrgb&w=1200"
+                  alt="Couple reviewing apartment options with real-estate consultant" />
+                <div class="about-mission-overlay"></div>
+                <div class="about-mission-tag">
+                  Guided site visits &amp; floor-plan reviews
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-spacing">
+        <div class="container">
+          <div class="about-team-heading">
+            <h2>Meet the team behind the plans</h2>
+            <p>
+              A compact group of real-estate consultants, market researchers and transaction experts who specialise in
+              gated communities, high-rise towers and plotted developments.
+            </p>
+          </div>
+
+          <div class="about-team-grid">
+            <article class="about-team-card">
+              <div class="about-team-photo">
+                <img
+                  src="https://images.pexels.com/photos/1181519/pexels-photo-1181519.jpeg?auto=compress&cs=tinysrgb&w=1200"
+                  alt="Portrait of senior real-estate advisor discussing plans" />
+              </div>
+              <div class="about-team-meta">
+                <div>
+                  <div class="about-team-name">Ananya Rao</div>
+                  <div class="about-team-role">Senior Real-Estate Advisor</div>
+                </div>
+                <div class="about-team-socials">
+                  <button type="button" aria-label="LinkedIn profile">in</button>
+                  <button type="button" aria-label="Email advisor">@</button>
+                </div>
+              </div>
+              <p class="mb-0">
+                10+ years helping end-users shortlist homes in emerging corridors, with a sharp focus on school access
+                and future resale.
+              </p>
+            </article>
+
+            <article class="about-team-card">
+              <div class="about-team-photo">
+                <img
+                  src="https://images.pexels.com/photos/8296983/pexels-photo-8296983.jpeg?auto=compress&cs=tinysrgb&w=1200"
+                  alt="Portrait of investment specialist" />
+              </div>
+              <div class="about-team-meta">
+                <div>
+                  <div class="about-team-name">Rahul Menon</div>
+                  <div class="about-team-role">Investment &amp; Rental Specialist</div>
+                </div>
+                <div class="about-team-socials">
+                  <button type="button" aria-label="LinkedIn profile">in</button>
+                  <button type="button" aria-label="Email advisor">@</button>
+                </div>
+              </div>
+              <p class="mb-0">
+                Designs rental-friendly portfolios for NRIs and first-time investors using data on occupancy, yield and
+                tenant preferences.
+              </p>
+            </article>
+
+            <article class="about-team-card">
+              <div class="about-team-photo">
+                <img
+                  src="https://images.pexels.com/photos/3760067/pexels-photo-3760067.jpeg?auto=compress&cs=tinysrgb&w=1200"
+                  alt="Portrait of legal and documentation expert" />
+              </div>
+              <div class="about-team-meta">
+                <div>
+                  <div class="about-team-name">Meera Kulkarni</div>
+                  <div class="about-team-role">Legal &amp; Documentation Lead</div>
+                </div>
+                <div class="about-team-socials">
+                  <button type="button" aria-label="LinkedIn profile">in</button>
+                  <button type="button" aria-label="Email advisor">@</button>
+                </div>
+              </div>
+              <p class="mb-0">
+                Works alongside your lawyer to review agreements, validate approvals and secure smooth registrations
+                without last-minute surprises.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-spacing">
+        <div class="container">
+          <div class="about-cta-wrap">
+            <div class="row g-3 align-items-center">
+              <div class="col-lg-8">
+                <h2 class="mb-2">Enough site visits. Let’s shortlist your next home clearly</h2>
+                <p class="mb-0">
+                  Share your preferred locations, budget and move-in timeline. We’ll map three or four communities that
+                  actually fit—and walk you through them with honest pros and cons
+                </p>
+              </div>
+              <div class="col-lg-4 d-flex justify-content-lg-end mt-3 mt-lg-0">
+                <a href="contactus.html" class="about-cta-btn">
+                  Talk to an advisor
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="row gy-4 footer-top">
+          <div class="col-lg-4">
+            <h4 class="footer-heading">Compass Housing</h4>
+
+            <div id="footerCarousel" class="carousel slide footer-carousel" data-bs-ride="carousel">
+              <div class="carousel-inner">
+                <div class="carousel-item active">
+                  <img src="https://images.pexels.com/photos/32870/pexels-photo.jpg?auto=compress&cs=tinysrgb&w=1200"
+                    class="d-block w-100" alt="Luxury residential tower at sunset" />
+                  <div class="carousel-caption d-none d-md-block">
+                    <small>Skyline Towers – City View Homes</small>
+                  </div>
+                </div>
+                <div class="carousel-item">
+                  <img
+                    src="https://images.pexels.com/photos/259588/pexels-photo-259588.jpeg?auto=compress&cs=tinysrgb&w=1200"
+                    class="d-block w-100" alt="Modern villa with pool" />
+                  <div class="carousel-caption d-none d-md-block">
+                    <small>Lakeview Villas – Resort Style Living</small>
+                  </div>
+                </div>
+                <div class="carousel-item">
+                  <img
+                    src="https://images.pexels.com/photos/1115804/pexels-photo-1115804.jpeg?auto=compress&cs=tinysrgb&w=1200"
+                    class="d-block w-100" alt="Green community park" />
+                  <div class="carousel-caption d-none d-md-block">
+                    <small>Greenfield Residences – Family Parks</small>
+                  </div>
+                </div>
+              </div>
+              <button class="carousel-control-prev" type="button" data-bs-target="#footerCarousel" data-bs-slide="prev">
+                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Previous</span>
+              </button>
+              <button class="carousel-control-next" type="button" data-bs-target="#footerCarousel" data-bs-slide="next">
+                <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Next</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="col-6 col-lg-2">
+            <h4 class="footer-heading">Pages</h4>
+            <ul class="footer-links">
+              <li><a href="index.html">Home 1</a></li>
+              <li><a href="home2.html">Home 2</a></li>
+              <li><a href="aboutus.html">About us</a></li>
+              <li><a href="services.html">Services</a></li>
+              <li><a href="blog.html">Pricing</a></li>
+              <li><a href="aboutus.html">Portfolio</a></li>
+            </ul>
+          </div>
+
+          <div class="col-6 col-lg-2">
+            <h4 class="footer-heading">Utility Pages</h4>
+            <ul class="footer-links">
+              <li><a href="#">Style Guide</a></li>
+              <li><a href="#">404 Not Found</a></li>
+              <li><a href="#">Password Protected</a></li>
+              <li><a href="#">Licensing</a></li>
+              <li><a href="#">Changelog</a></li>
+            </ul>
+          </div>
+
+          <div class="col-lg-4">
+            <h4 class="footer-heading">Subscribe</h4>
+            <p class="footer-text mb-2">
+              Get alerts on new towers, gated communities, launch offers and price
+              updates in your favourite locations.
+            </p>
+            <form class="footer-subscribe-form" action="#" method="post">
+              <input type="email" class="footer-subscribe-input" placeholder="Enter your email here" required />
+              <button type="submit" class="footer-subscribe-btn">
+                Subscribe
+              </button>
+            </form>
+          </div>
+        </div>
+
+        <div class="footer-bottom mt-3">
+          <p>Copyright © Designed by Compass.com</p>
+          <p>Contact Us: +01 234 567 89</p>
+          <p>Address: PV Tanglewood St, Airport, MS 86000</p>
+          <div class="footer-socials">
+            <a href="#" class="footer-social">F</a>
+            <a href="#" class="footer-social">I</a>
+            <a href="#" class="footer-social">B</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const deskToggle = document.getElementById("themeToggle");
+      const deskIcon = document.getElementById("themeIcon");
+      const mobToggle = document.getElementById("themeToggleMobile");
+      const mobIcon = document.getElementById("themeIconMobile");
+      const THEME_KEY = "compass-theme";
+
+      function isDark() {
+        return root.classList.contains("dark-theme");
+      }
+
+      function updateIcons() {
+        const symbol = isDark() ? "☀" : "☾";
+        if (deskIcon) deskIcon.textContent = symbol;
+        if (mobIcon) mobIcon.textContent = symbol;
+      }
+
+      function applyTheme(theme) {
+        if (theme === "dark") {
+          root.classList.add("dark-theme");
+        } else {
+          root.classList.remove("dark-theme");
+        }
+        updateIcons();
+      }
+
+      function toggleTheme() {
+        const makeDark = !isDark();
+        applyTheme(makeDark ? "dark" : "light");
+        localStorage.setItem(THEME_KEY, makeDark ? "dark" : "light");
+      }
+
+      if (deskToggle) deskToggle.addEventListener("click", toggleTheme);
+      if (mobToggle) mobToggle.addEventListener("click", toggleTheme);
+
+      const savedTheme = localStorage.getItem(THEME_KEY) || "light";
+      applyTheme(savedTheme);
+    })();
+
+
+
+    (function () {
+      var currentPage = window.location.pathname.split("/").pop();
+
+      if (currentPage === "" || currentPage.length === 0) {
+        currentPage = "index.html";
+      }
+
+      var navLinks = document.querySelectorAll(
+        ".navbar-nav .nav-link, .navbar-nav .dropdown-menu .dropdown-item"
+      );
+
+      navLinks.forEach(function (link) {
+        var href = link.getAttribute("href");
+        if (!href) return;
+        var linkPage = href.split("/").pop();
+
+        if (linkPage === currentPage) {
+          link.classList.add("active");
+
+          var parentMenu = link.closest(".dropdown-menu");
+          if (parentMenu) {
+            var parentToggle = parentMenu.previousElementSibling;
+            if (parentToggle && parentToggle.classList.contains("nav-link")) {
+              parentToggle.classList.add("active");
+            }
+          }
+        }
+      });
+    })();
+
+
+  </script>
+</body>
+
+</html>

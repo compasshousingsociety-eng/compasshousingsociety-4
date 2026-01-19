@@ -1,0 +1,1585 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <title>Compass Housing - Login / Register</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet" />
+
+  <script>
+    (function () {
+      var saved = localStorage.getItem("compass-theme");
+      if (saved === "dark") {
+        document.documentElement.classList.add("dark-theme");
+      }
+    })();
+  </script>
+
+  <style>
+    :root {
+      --color-bg: #ffffff;
+      --color-text: rgb(70, 70, 158);
+      --color-accent: #73bb8c;
+      --transition-fast: 0.25s ease;
+    }
+
+    .dark-theme {
+      --color-bg: #000000;
+      --color-text: #ffffff;
+      --color-accent: #73bb8c;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Nunito", Calibri, serif;
+      color: var(--color-text);
+      scroll-behavior: smooth;
+      background-color: var(--color-bg);
+      /* REQUIRED */
+    }
+
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background-image: url("images/transparent-logo-1.png");
+      background-repeat: no-repeat;
+      background-position: center;
+      background-size: 570px auto;
+      opacity: 0.10;
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    .dark-theme body::before {
+      opacity: 0.08;
+      filter: brightness(1.25) contrast(1.1);
+    }
+
+    .page-wrapper {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      transition: background-color var(--transition-fast), color var(--transition-fast);
+    }
+
+    h1 {
+      font-size: 45px;
+      font-weight: 700;
+    }
+
+    h2 {
+      font-size: 35px;
+      font-weight: 600;
+    }
+
+    h3 {
+      font-size: 23px;
+      font-weight: 600;
+    }
+
+    h4,
+    h5,
+    h6 {
+      font-size: 19px;
+      font-weight: 600;
+    }
+
+    span,
+    p,
+    li {
+      font-size: 17px;
+    }
+
+    .section-spacing {
+      padding: 40px 0;
+    }
+
+    .custom-navbar {
+      background-color: var(--color-accent);
+      border-bottom: 1px solid var(--color-accent);
+      transition: background-color var(--transition-fast), border-color var(--transition-fast);
+    }
+
+    .dark-theme .custom-navbar {
+      background-color: #000000;
+      border-bottom-color: var(--color-accent);
+    }
+
+    .navbar-brand {
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      font-size: 18px;
+      text-transform: uppercase;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .navbar-logo {
+      height: 50px;
+      width: 50px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid #ffffff;
+      background-color: #ffffff;
+    }
+
+    .brand-text span {
+      color: var(--color-text);
+      transition: color var(--transition-fast);
+    }
+
+    .dark-theme .brand-text span {
+      color: var(--color-accent);
+    }
+
+    .navbar-nav .nav-link {
+      font-size: 17px;
+      font-weight: 500;
+      padding: 0.35rem 0.85rem;
+      color: #ffffff;
+      position: relative;
+      text-decoration: none;
+      transition: color var(--transition-fast);
+    }
+
+    .navbar-nav .nav-link::before {
+      content: "";
+      position: absolute;
+      left: 0.85rem;
+      right: 0.85rem;
+      bottom: 0.1rem;
+      height: 2px;
+      border-radius: 999px;
+      background: #ffffff;
+      transform: scaleX(0);
+      transform-origin: center;
+      transition: transform var(--transition-fast);
+    }
+
+    .navbar-nav .nav-link:hover,
+    .navbar-nav .nav-link.active {
+      color: var(--color-text);
+    }
+
+    .navbar-nav .nav-link:hover::before,
+    .navbar-nav .nav-link.active::before {
+      transform: scaleX(1);
+    }
+
+    .dropdown-menu {
+      border-radius: 14px;
+      border: 1px solid var(--color-accent);
+      padding: 0.4rem;
+      background-color: var(--color-bg);
+      animation: fadeUp 0.25s ease-out both;
+    }
+
+    .dark-theme .dropdown-menu {
+      background-color: #000000;
+      border-color: var(--color-accent);
+    }
+
+    .dropdown-item {
+      font-size: 16px;
+      color: var(--color-text);
+    }
+
+    .dark-theme .dropdown-item {
+      color: #ffffff;
+    }
+
+    .dropdown-item:hover {
+      background-color: var(--color-accent);
+      color: #ffffff;
+    }
+
+    .navbar .dropdown-toggle::after {
+      display: inline-block;
+      margin-left: 0.25rem;
+      vertical-align: 0.08em;
+      content: "\25BE";
+      border: 0;
+      font-size: 0.7em;
+    }
+
+    .nav-cta-btn {
+      border-radius: 999px;
+      padding: 0.5rem 1.25rem;
+      font-size: 17px;
+      font-weight: 500;
+      border: 1px solid var(--color-text);
+      background-color: var(--color-text);
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      text-decoration: none;
+      transition: background-color var(--transition-fast), color var(--transition-fast),
+        border-color var(--transition-fast), transform var(--transition-fast);
+      white-space: nowrap;
+    }
+
+    .nav-cta-btn:hover {
+      background-color: #ffffff;
+      color: var(--color-text);
+      border-color: var(--color-text);
+      transform: translateY(-1px);
+    }
+
+    .dark-theme .nav-cta-btn {
+      border-color: #ffffff;
+      background-color: #ffffff;
+      color: #000000;
+    }
+
+    .dark-theme .nav-cta-btn:hover {
+      background-color: #000000;
+      color: #ffffff;
+      border-color: #ffffff;
+    }
+
+    .navbar-toggler {
+      border: 1px solid #ffffff;
+      padding: 9px 10px;
+      border-radius: 12px;
+      background-color: transparent;
+    }
+
+    .navbar-toggler:focus {
+      box-shadow: none;
+    }
+
+    .navbar-toggler-icon {
+      background-image: none;
+      width: 1.5rem;
+      height: 1.5rem;
+      position: relative;
+      border-top: 2px solid var(--color-text);
+      border-radius: 0;
+    }
+
+    .navbar-toggler-icon::before,
+    .navbar-toggler-icon::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background-color: var(--color-text);
+      border-radius: 999px;
+    }
+
+    .navbar-toggler-icon::before {
+      top: 0.3rem;
+    }
+
+    .navbar-toggler-icon::after {
+      bottom: 0.3rem;
+    }
+
+    @keyframes slideFromLeft {
+      from {
+        opacity: 0;
+        transform: translateX(-16px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    .navbar-collapse.show .navbar-nav {
+      animation: slideFromLeft 0.25s ease-out;
+    }
+
+    .theme-toggle {
+      border: 1px solid var(--color-text);
+      background-color: var(--color-text);
+      color: var(--color-bg);
+      border-radius: 999px;
+      padding: 0.25rem 0.6rem 0.25rem 0.9rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      cursor: pointer;
+      transition: background-color var(--transition-fast), color var(--transition-fast),
+        border-color var(--transition-fast), transform var(--transition-fast);
+      white-space: nowrap;
+    }
+
+    .theme-toggle:hover {
+      transform: translateY(-1px);
+      border-color: var(--color-accent);
+    }
+
+    .theme-label {
+      white-space: nowrap;
+      text-transform: lowercase;
+    }
+
+    .theme-circle {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background-color: var(--color-accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .theme-circle span {
+      font-size: 15px;
+      line-height: 1;
+      color: var(--color-text);
+    }
+
+    .dark-theme .theme-toggle {
+      background-color: var(--color-accent);
+      color: #ffffff;
+    }
+
+    .dark-theme .theme-circle {
+      background-color: var(--color-bg);
+    }
+
+    /* FOOTER */
+    .site-footer {
+      background-color: var(--color-accent);
+      color: #ffffff;
+      padding: 50px 0 30px;
+      transition: background-color var(--transition-fast), color var(--transition-fast);
+      margin-top: auto;
+    }
+
+    .dark-theme .site-footer {
+      background-color: #000000;
+      border-top: 1px solid var(--color-accent);
+    }
+
+    .footer-top {
+      padding-bottom: 20px;
+      border-bottom: 1px solid #ffffff;
+      margin-bottom: 20px;
+    }
+
+    .footer-heading {
+      font-size: 19px;
+      font-weight: 700;
+      margin-bottom: 0.75rem;
+    }
+
+    .footer-text {
+      opacity: 0.9;
+      max-width: 320px;
+    }
+
+    .footer-links {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .footer-links li+li {
+      margin-top: 0.4rem;
+    }
+
+    .footer-links a {
+      color: #ffffff;
+      text-decoration: none;
+      opacity: 0.9;
+    }
+
+    .footer-links a:hover {
+      opacity: 1;
+      text-decoration: underline;
+    }
+
+    .footer-subscribe-form {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: nowrap;
+    }
+
+    .footer-subscribe-input {
+      flex: 1;
+      border-radius: 999px;
+      border: 1px solid var(--color-accent);
+      padding: 0.45rem 0.9rem;
+      background-color: #ffffff;
+      color: rgb(70, 70, 158);
+      outline: none;
+    }
+
+    .footer-subscribe-input::placeholder {
+      color: rgb(70, 70, 158);
+      opacity: 0.8;
+    }
+
+    .footer-subscribe-btn {
+      border-radius: 999px;
+      border: 1px solid rgb(70, 70, 158);
+      background-color: rgb(70, 70, 158);
+      color: #ffffff;
+      padding: 0.45rem 1.1rem;
+      font-size: 15px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .footer-subscribe-btn:hover {
+      background-color: #ffffff;
+      color: rgb(70, 70, 158);
+      border-color: rgb(70, 70, 158);
+    }
+
+    .dark-theme .footer-subscribe-btn {
+      background-color: var(--color-accent);
+      border-color: var(--color-accent);
+      color: #000000;
+    }
+
+    .dark-theme .footer-subscribe-btn:hover {
+      background-color: #000000;
+      color: #ffffff;
+      border-color: #ffffff;
+    }
+
+    .dark-theme .footer-subscribe-input {
+      background-color: #000000;
+      color: #ffffff;
+      border-color: var(--color-accent);
+    }
+
+    .dark-theme .footer-subscribe-input::placeholder {
+      color: #ffffff;
+      opacity: 0.8;
+    }
+
+    .footer-bottom {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    @media (min-width: 768px) {
+      .footer-bottom {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+      }
+    }
+
+    .footer-bottom p {
+      margin: 0;
+      font-size: 17px;
+    }
+
+    .footer-socials {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .footer-social {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 1px solid #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      text-decoration: none;
+      color: #ffffff;
+      transition: background-color var(--transition-fast), color var(--transition-fast),
+        transform var(--transition-fast);
+    }
+
+    .footer-social:hover {
+      background-color: #ffffff;
+      color: rgb(70, 70, 158);
+      transform: translateY(-1px);
+    }
+
+    .footer-carousel {
+      max-width: 320px;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.6);
+      margin-top: 0.75rem;
+    }
+
+    .footer-carousel img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+    }
+
+    .footer-carousel .carousel-caption {
+      background-color: rgba(70, 70, 158, 0.4);
+      border-radius: 12px;
+      padding: 0.35rem 0.6rem;
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(16px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media (max-width: 575.98px) {
+      .footer-subscribe-form {
+        flex-direction: column;
+      }
+
+      .footer-subscribe-btn {
+        width: 100%;
+        text-align: center;
+      }
+
+      .nav-cta-btn {
+        padding: 0.35rem 0.9rem;
+        font-size: 14px;
+      }
+    }
+
+
+    .badge-soft-accent {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
+      background-color: #73bb8c;
+      color: rgb(70, 70, 158);
+      font-weight: 600;
+      animation: fadeUp 0.5s ease-out;
+    }
+
+    .badge-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background-color: rgb(70, 70, 158);
+    }
+
+    .auth-hero-inner {
+      text-align: center;
+      max-width: 780px;
+      margin: 0 auto;
+      animation: fadeUp 0.6s ease-out;
+    }
+
+    .auth-hero-inner h1 {
+      margin-bottom: 0.5rem;
+    }
+
+    .auth-hero-inner h3 {
+      margin-bottom: 1rem;
+      color: rgb(70, 70, 158);
+    }
+
+    .dark-theme .auth-hero-inner h3 {
+      color: #ffffff;
+    }
+
+    .auth-wrapper {
+      max-width: 960px;
+      margin: 0 auto;
+      animation: fadeUp 0.7s ease-out;
+    }
+
+    .auth-card {
+      border-radius: 22px;
+      overflow: hidden;
+      background-color: #ffffff;
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.1);
+      border: 1px solid rgba(115, 187, 140, 0.35);
+      display: flex;
+      flex-direction: row;
+    }
+
+    .dark-theme .auth-card {
+      background-color: #000000;
+      border-color: var(--color-accent);
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.7);
+    }
+
+    .auth-side {
+      background: var(--color-accent);
+      color: #ffffff;
+      padding: 2rem 2rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 1rem;
+    }
+
+    .auth-side h3 {
+      color: #ffffff;
+    }
+
+    .auth-side p {
+      opacity: 0.92;
+    }
+
+    .auth-side-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.3rem 0.8rem;
+      border-radius: 999px;
+      font-weight: bold;
+      font-size: 14px;
+      color: var(--color-text);
+    }
+
+    .auth-side-list {
+      padding-left: 1.2rem;
+      margin-bottom: 0;
+    }
+
+    .auth-side-list li+li {
+      margin-top: 0.25rem;
+    }
+
+    .auth-main {
+      flex: 1;
+      padding: 2rem 2rem;
+      background-color: #ffffff;
+    }
+
+    .dark-theme .auth-main {
+      background-color: #000000;
+    }
+
+    .form-label {
+      font-size: 17px;
+      font-weight: 600;
+    }
+
+    .form-control,
+    .form-select {
+      border-radius: 14px;
+      border: 1px solid rgb(70, 70, 158);
+      padding: 0.55rem 0.9rem;
+      font-size: 17px;
+    }
+
+    .form-control:focus,
+    .form-select:focus {
+      border-color: var(--color-accent);
+      box-shadow: 0 0 0 0.15rem rgba(115, 187, 140, 0.35);
+    }
+
+    .dark-theme .form-control,
+    .dark-theme .form-select {
+      background-color: #000000;
+      color: #ffffff;
+      border-color: var(--color-accent);
+    }
+
+    .dark-theme .form-control::placeholder {
+      color: #ffffff;
+      opacity: 0.7;
+    }
+
+    .auth-submit-btn {
+      border-radius: 999px;
+      padding: 0.7rem 1.6rem;
+      border: 1px solid var(--color-accent);
+      background-color: var(--color-accent);
+      color: #ffffff;
+      font-size: 17px;
+      font-weight: 600;
+      gap: 0.5rem;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background-color var(--transition-fast), color var(--transition-fast),
+        border-color var(--transition-fast), transform var(--transition-fast);
+    }
+
+    .auth-submit-btn:hover {
+      background-color: var(--color-bg);
+      color: var(--color-accent);
+      border-color: var(--color-accent);
+      transform: translateY(-1px);
+    }
+
+    .auth-switch-text {
+      margin-top: 0.9rem;
+      margin-bottom: 0;
+    }
+
+    .auth-switch-link {
+      border: none;
+      background: none;
+      padding: 0;
+      margin: 0;
+      color: rgb(70, 70, 158);
+      text-decoration: underline;
+      font-weight: 600;
+      font-size: 17px;
+      cursor: pointer;
+    }
+
+    .dark-theme .auth-switch-link {
+      color: var(--color-accent);
+    }
+
+    .auth-section-title {
+      margin-bottom: 20px;
+      /* font-weight: 400; */
+    }
+
+    .auth-section-subtitle {
+      margin-bottom: 1.2rem;
+      opacity: 0.85;
+    }
+
+    .auth-toggle-hide {
+      opacity: 0;
+      transform: translateY(8px);
+      pointer-events: none;
+      position: absolute;
+      inset: 0;
+    }
+
+    .navbar-nav .nav-link.active,
+    .navbar-nav .nav-link.show {
+      color: var(--color-text) !important;
+    }
+
+    .navbar-nav .nav-link::before,
+    .navbar-nav .nav-link:hover::before,
+    .navbar-nav .nav-link.active::before,
+    .navbar-nav .nav-link.show::before {
+      content: none !important;
+    }
+
+    .auth-toggle-show {
+      opacity: 1;
+      transform: translateY(0);
+      position: relative;
+    }
+
+    .auth-toggle-wrapper {
+      position: relative;
+      min-height: 320px;
+      transition: height 0.3s ease;
+    }
+
+    .auth-form-inner {
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+
+    @media (max-width: 991.98px) {
+      .auth-card {
+        flex-direction: column;
+      }
+
+      .auth-side {
+        padding: 1.6rem 1.5rem;
+      }
+
+      .auth-main {
+        padding: 1.6rem 1.5rem 1.8rem;
+      }
+    }
+
+    @media (max-width: 575.98px) {
+      .auth-main {
+        padding: 1.4rem 1.2rem 1.6rem;
+      }
+
+      .auth-side {
+        padding: 1.4rem 1.2rem;
+      }
+    }
+
+
+    @media (max-width: 991.98px) {
+      .auth-wrapper {
+        padding: 0 1rem;
+      }
+
+      .section-spacing {
+        padding: 32px 0;
+      }
+
+      .auth-hero-inner h1 {
+        font-size: 34px;
+      }
+
+      .auth-hero-inner h3 {
+        font-size: 19px;
+      }
+    }
+
+    /* Mobiles */
+    @media (max-width: 575.98px) {
+
+      body {
+        font-size: 15px;
+      }
+
+      span,
+      p,
+      li {
+        font-size: 15px;
+      }
+
+      h1 {
+        font-size: 30px;
+      }
+
+      h2 {
+        font-size: 26px;
+      }
+
+      h3 {
+        font-size: 18px;
+      }
+
+      .section-spacing {
+        padding: 26px 0;
+      }
+
+      .auth-wrapper {
+        padding: 0 0.75rem;
+      }
+
+      .auth-card {
+        border-radius: 18px;
+        box-shadow: 0 10px 28px rgba(0, 0, 0, 0.16);
+      }
+
+      .auth-side {
+        gap: 0.75rem;
+      }
+
+      .auth-side h3 {
+        font-size: 18px;
+      }
+
+      .auth-side p {
+        font-size: 15px;
+      }
+
+      .auth-side-list {
+        padding-left: 1rem;
+      }
+
+      .auth-main {
+        padding-top: 1.2rem;
+      }
+
+      .form-label {
+        font-size: 15px;
+      }
+
+      .form-control,
+      .form-select {
+        padding: 0.5rem 0.8rem;
+        font-size: 15px;
+      }
+
+      .auth-submit-btn {
+        width: 100%;
+        text-align: center;
+      }
+
+      .auth-switch-text {
+        font-size: 15px;
+      }
+
+      .auth-switch-link {
+        font-size: 15px;
+      }
+
+      .navbar-brand {
+        font-size: 15px;
+      }
+
+      .navbar-logo {
+        width: 42px;
+        height: 42px;
+      }
+
+      .footer-carousel img {
+        height: 150px;
+      }
+    }
+
+    @media (max-width: 400px) {
+
+      .auth-hero-inner {
+        padding: 0 0.5rem;
+      }
+
+      .auth-hero-inner h1 {
+        font-size: 26px;
+      }
+
+      .auth-hero-inner h3 {
+        font-size: 16px;
+      }
+
+      .badge-soft-accent {
+        font-size: 13px;
+        padding: 0.3rem 0.8rem;
+      }
+
+      .theme-toggle {
+        padding: 0.2rem 0.55rem 0.2rem 0.8rem;
+        font-size: 12px;
+      }
+
+      .theme-circle {
+        width: 22px;
+        height: 22px;
+      }
+    }
+
+    .password-eye {
+      position: absolute;
+      right: 12px;
+      top: 38px;
+      cursor: pointer;
+      user-select: none;
+      font-size: 18px;
+      color: #6c757d;
+    }
+
+    .password-eye:hover {
+      color: #000;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="page-wrapper">
+    <header class="sticky-top">
+      <nav class="navbar navbar-expand-lg custom-navbar">
+        <div class="container align-items-center">
+          <a class="navbar-brand" href="#">
+            <img src="images/colored-logo[1].png" alt="Compass Housing Logo" class="navbar-logo" />
+            <span class="brand-text">Compass <br><span>Housing</span></span>
+          </a>
+
+          <div class="d-flex align-items-center ms-auto gap-2 d-lg-none">
+            <button class="theme-toggle" id="themeToggleMobile" type="button" aria-label="Toggle theme">
+              <span class="theme-label">Theme</span>
+              <span class="theme-circle">
+                <span id="themeIconMobile">☾</span>
+              </span>
+            </button>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"
+              aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+              <span class="navbar-toggler-icon"></span>
+            </button>
+          </div>
+
+          <div class="collapse navbar-collapse justify-content-end" id="mainNav">
+            <ul class="navbar-nav align-items-lg-center me-lg-3">
+              <li class="nav-item dropdown">
+                <a class="nav-link dropdown-toggle" href="#" id="modelsDropdown" role="button" data-bs-toggle="dropdown"
+                  aria-expanded="false">
+                  Home
+                </a>
+                <ul class="dropdown-menu" aria-labelledby="modelsDropdown">
+                  <li><a class="dropdown-item" href="index.html">Home 1 - Skyline Towers</a></li>
+                  <li><a class="dropdown-item" href="home2.html">Home 2 - Garden Residency</a></li>
+                </ul>
+              </li>
+
+              <li class="nav-item dropdown">
+                <a class="nav-link dropdown-toggle" href="#" id="servicesDropdown" role="button"
+                  data-bs-toggle="dropdown" aria-expanded="false">
+                  Services List
+                </a>
+                <ul class="dropdown-menu" aria-labelledby="servicesDropdown">
+                  <li><a class="dropdown-item" href="services.html">Services screen</a></li>
+                  <li><a class="dropdown-item" href="servicesdetails.html">Services Details</a></li>
+                </ul>
+              </li>
+
+              <li class="nav-item dropdown">
+                <a class="nav-link dropdown-toggle" href="#" id="blogsDropdown" role="button" data-bs-toggle="dropdown"
+                  aria-expanded="false">
+                  Blogs
+                </a>
+                <ul class="dropdown-menu" aria-labelledby="blogsDropdown">
+                  <li><a class="dropdown-item" href="blog.html">Blog </a></li>
+                  <li><a class="dropdown-item" href="blogdetails.html">Blog complete Details</a></li>
+                  <li><a class="dropdown-item" href="comingsoonpage.html">Coming Soon Page</a></li>
+                </ul>
+              </li>
+
+              <li class="nav-item">
+                <a class="nav-link" href="aboutus.html">About us</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="contactus.html">Contact Us</a>
+              </li>
+
+              <li class="nav-item d-lg-none mt-3">
+                <a href="getintocuh.html" class="nav-cta-btn text-center">
+                  <span>Get in touch</span>
+                </a>
+              </li>
+            </ul>
+
+            <div class="d-none d-lg-flex align-items-center gap-3 mt-3 mt-lg-0">
+              <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle theme">
+                <span class="theme-label">THEME</span>
+                <span class="theme-circle">
+                  <span id="themeIcon">☾</span>
+                </span>
+              </button>
+              <a href="getintocuh.html" class="nav-cta-btn">
+                <span>Get in touch</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="flex-grow-1">
+
+      <section class="section-spacing">
+        <div class="container">
+          <div class="auth-hero-inner">
+
+            <h1>Login to track your shortlists and enquiries</h1>
+            <h3>Use a single account to save towers, compare layouts and revisit earlier conversations</h3>
+            <p class="mb-0">
+              Already exploring projects with us? Sign in with the same email so our advisors can connect your
+              preferences and notes automatically
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-spacing">
+        <div class="container">
+          <div class="auth-wrapper">
+            <div class="auth-card row g-0">
+              <div class="auth-side col-md-5">
+                <div class="auth-side-badge">
+                  <span>Compass account benefits</span>
+                </div>
+                <h3 class="mb-2">Stay organised across site visits and calls.</h3>
+                <p>
+                  Your login keeps a clean timeline of towers, corridors and notes so you don’t have to remember every
+                  detail from each discussion.
+                </p>
+                <ul class="auth-side-list">
+                  <li>Save towers, blocks and preferred floors.</li>
+                  <li>Track enquiry status and callback timings.</li>
+                  <li>Receive curated launch alerts, not spam.</li>
+                  <li>Share a snapshot of options with family.</li>
+                </ul>
+              </div>
+
+              <div class="auth-main col-md-7">
+                <div class="auth-toggle-wrapper">
+
+                  <div id="loginFormBlock" class="auth-form-inner auth-toggle-show">
+                    <h3 class="auth-section-title">Login Page</h3>
+
+                    <form id="loginForm" action="#" novalidate>
+                      <div class="mb-3">
+                        <label for="loginEmail" class="form-label">Email address*</label>
+                        <input type="email" id="loginEmail" class="form-control" placeholder="example@gmail.com"
+                          required oninput="validateGmailLive(this)">
+                        <div class="invalid-feedback">
+                          Email must end with @gmail.com
+                        </div>
+                      </div>
+
+
+                      <div class="mb-3">
+                        <label for="loginPhone" class="form-label">Registered phone number*</label>
+                        <input type="tel" id="loginPhone" name="loginPhone" class="form-control"
+                          placeholder="Registered phone number" required maxlength="10" inputmode="numeric"
+                          pattern="^[6-9][0-9]{9}$" oninput="this.value=this.value
+           .replace(/[^0-9]/g,'')
+           .replace(/^0+/,'');">
+                        <div class="invalid-feedback">
+                          Mobile number must be 10 digits and should not start with 0.
+                        </div>
+                      </div>
+
+
+                      <div class="mb-3 position-relative">
+                        <label for="loginPassword" class="form-label">Password*</label>
+
+                        <input type="password" id="loginPassword" name="loginPassword" class="form-control pe-5"
+                          placeholder="Enter your password" required minlength="6"
+                          oninput="this.value=this.value.replace(/\s/g,'');" style="-ms-reveal:none;">
+
+
+                        <!-- Eye Icon -->
+                        <!-- <span class="password-eye" onclick="togglePassword()">👁</span> -->
+
+
+                        <div class="invalid-feedback">
+                          Password must be at least 6 characters long.
+                        </div>
+                      </div>
+
+
+
+                     
+                      <button type="submit" class="auth-submit-btn mb-2">
+                        Login
+                      </button>
+                      <p class="auth-switch-text">
+                        New to Compass Housing?
+                        <button type="button" class="auth-switch-link" id="showRegister">
+                          Click here to register
+                        </button>
+                      </p>
+                    </form>
+                  </div>
+
+                  <div id="registerFormBlock" class="auth-form-inner auth-toggle-hide d-none">
+                    <h3 class="auth-section-title">Create your Compass account</h3>
+                    <p class="auth-section-subtitle">
+                      Share a few details so we can connect your account with your property preferences.
+                    </p>
+
+                  <form id="registerForm" novalidate>
+  <div class="row g-3">
+
+    <!-- FULL NAME -->
+    <div class="col-md-6">
+      <label class="form-label">Full name*</label>
+      <input type="text" id="regFullName" class="form-control"
+        placeholder="Enter your full name" required
+        oninput="this.value=this.value.replace(/[^A-Za-z]/g,'');">
+      <div class="invalid-feedback">Only letters allowed.</div>
+    </div>
+
+    <!-- CITY -->
+    <div class="col-md-6">
+      <label class="form-label">Preferred city / corridor*</label>
+      <input type="text" id="regCity" class="form-control"
+        placeholder="Examplecity" required
+        oninput="this.value=this.value.replace(/[^A-Za-z]/g,'');">
+      <div class="invalid-feedback">Only letters allowed.</div>
+    </div>
+
+    <!-- EMAIL -->
+    <div class="col-md-6">
+      <label class="form-label">Email address*</label>
+      <input type="email" id="regEmail" class="form-control"
+        placeholder="example@gmail.com" required
+        oninput="validateGmailLive(this)">
+      <div class="invalid-feedback">Email must end with @gmail.com</div>
+    </div>
+
+    <!-- PHONE -->
+    <div class="col-md-6">
+      <label class="form-label">Phone number*</label>
+      <input type="tel" id="regPhone" class="form-control"
+        placeholder="9876543210" required maxlength="10"
+        oninput="this.value=this.value.replace(/[^0-9]/g,'').replace(/^0+/,'');">
+      <div class="invalid-feedback">Enter valid 10 digit number (no 0 start).</div>
+    </div>
+
+    <!-- PASSWORD -->
+    <div class="col-md-6">
+      <label class="form-label">Create password*</label>
+      <input type="password" id="regPassword" class="form-control"
+        placeholder="Minimum 6 characters" required minlength="6"
+        oninput="this.value=this.value.replace(/\s/g,'');">
+      <div class="invalid-feedback">Minimum 6 characters required.</div>
+    </div>
+
+    <!-- CONFIRM PASSWORD -->
+    <div class="col-md-6">
+      <label class="form-label">Confirm password*</label>
+      <input type="password" id="regConfirmPassword" class="form-control"
+        placeholder="Re-enter password" required minlength="6"
+        oninput="this.value=this.value.replace(/\s/g,'');">
+      <div class="invalid-feedback">Passwords do not match.</div>
+    </div>
+
+   
+
+    <!-- SUBMIT -->
+    <div class="col-12">
+      <button type="submit" class="auth-submit-btn mb-2">Register</button>
+      <p class="auth-switch-text">
+        Already have an account?
+        <button type="button" class="auth-switch-link" id="showLogin">
+          Click here to login
+        </button>
+      </p>
+    </div>
+
+  </div>
+</form>
+
+                  </div>
+
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="row gy-4 footer-top">
+          <div class="col-lg-4">
+            <h4 class="footer-heading">Compass Housing</h4>
+
+            <div id="footerCarousel" class="carousel slide footer-carousel" data-bs-ride="carousel">
+              <div class="carousel-inner">
+                <div class="carousel-item active">
+                  <img src="https://images.pexels.com/photos/32870/pexels-photo.jpg?auto=compress&cs=tinysrgb&w=1200"
+                    class="d-block w-100" alt="Luxury residential tower at sunset" />
+                  <div class="carousel-caption d-none d-md-block">
+                    <small>Skyline Towers – City View Homes</small>
+                  </div>
+                </div>
+                <div class="carousel-item">
+                  <img
+                    src="https://images.pexels.com/photos/259588/pexels-photo-259588.jpeg?auto=compress&cs=tinysrgb&w=1200"
+                    class="d-block w-100" alt="Modern villa with pool" />
+                  <div class="carousel-caption d-none d-md-block">
+                    <small>Lakeview Villas – Resort Style Living</small>
+                  </div>
+                </div>
+                <div class="carousel-item">
+                  <img
+                    src="https://images.pexels.com/photos/1115804/pexels-photo-1115804.jpeg?auto=compress&cs=tinysrgb&w=1200"
+                    class="d-block w-100" alt="Green community park" />
+                  <div class="carousel-caption d-none d-md-block">
+                    <small>Greenfield Residences – Family Parks</small>
+                  </div>
+                </div>
+              </div>
+              <button class="carousel-control-prev" type="button" data-bs-target="#footerCarousel" data-bs-slide="prev">
+                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Previous</span>
+              </button>
+              <button class="carousel-control-next" type="button" data-bs-target="#footerCarousel" data-bs-slide="next">
+                <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Next</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="col-6 col-lg-2">
+            <h4 class="footer-heading">Pages</h4>
+            <ul class="footer-links">
+              <li><a href="index.html">Home 1</a></li>
+              <li><a href="home2.html">Home 2</a></li>
+              <li><a href="aboutus.html">About us</a></li>
+              <li><a href="services.html">Services</a></li>
+              <li><a href="blog.html">Pricing</a></li>
+              <li><a href="aboutus.html">Portfolio</a></li>
+            </ul>
+          </div>
+
+          <div class="col-6 col-lg-2">
+            <h4 class="footer-heading">Utility Pages</h4>
+            <ul class="footer-links">
+              <li><a href="#">Style Guide</a></li>
+              <li><a href="#">404 Not Found</a></li>
+              <li><a href="#">Password Protected</a></li>
+              <li><a href="#">Licensing</a></li>
+              <li><a href="#">Changelog</a></li>
+            </ul>
+          </div>
+
+          <div class="col-lg-4">
+            <h4 class="footer-heading">Subscribe</h4>
+            <p class="footer-text mb-2">
+              Get alerts on new towers, gated communities, launch offers and price
+              updates in your favourite locations.
+            </p>
+            <form class="footer-subscribe-form" action="#" method="post">
+              <input type="email" class="footer-subscribe-input" placeholder="Enter your email here" required />
+              <button type="submit" class="footer-subscribe-btn">
+                Subscribe
+              </button>
+            </form>
+          </div>
+        </div>
+
+        <div class="footer-bottom mt-3">
+          <p>Copyright © Designed by Compass.com</p>
+          <p>Contact Us: +01 234 567 89</p>
+          <p>Address: PV Tanglewood St, Airport, MS 86000</p>
+          <div class="footer-socials">
+            <a href="#" class="footer-social">F</a>
+            <a href="#" class="footer-social">I</a>
+            <a href="#" class="footer-social">B</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const deskToggle = document.getElementById("themeToggle");
+      const deskIcon = document.getElementById("themeIcon");
+      const mobToggle = document.getElementById("themeToggleMobile");
+      const mobIcon = document.getElementById("themeIconMobile");
+      const THEME_KEY = "compass-theme";
+
+      function isDark() {
+        return root.classList.contains("dark-theme");
+      }
+
+      function updateIcons() {
+        const symbol = isDark() ? "☀" : "☾";
+        if (deskIcon) deskIcon.textContent = symbol;
+        if (mobIcon) mobIcon.textContent = symbol;
+      }
+
+      function applyTheme(theme) {
+        if (theme === "dark") {
+          root.classList.add("dark-theme");
+        } else {
+          root.classList.remove("dark-theme");
+        }
+        updateIcons();
+      }
+
+      function toggleTheme() {
+        const makeDark = !isDark();
+        applyTheme(makeDark ? "dark" : "light");
+        localStorage.setItem(THEME_KEY, makeDark ? "dark" : "light");
+      }
+
+      if (deskToggle) deskToggle.addEventListener("click", toggleTheme);
+      if (mobToggle) mobToggle.addEventListener("click", toggleTheme);
+
+      const savedTheme = localStorage.getItem(THEME_KEY) || "light";
+      applyTheme(savedTheme);
+
+      const loginBlock = document.getElementById("loginFormBlock");
+      const registerBlock = document.getElementById("registerFormBlock");
+      const showRegisterBtn = document.getElementById("showRegister");
+      const showLoginBtn = document.getElementById("showLogin");
+
+      function showLogin() {
+        if (!loginBlock || !registerBlock) return;
+        registerBlock.classList.add("d-none");
+        registerBlock.classList.remove("auth-toggle-show");
+        registerBlock.classList.add("auth-toggle-hide");
+
+        loginBlock.classList.remove("d-none");
+        loginBlock.classList.remove("auth-toggle-hide");
+        loginBlock.classList.add("auth-toggle-show");
+      }
+
+      function showRegister() {
+        if (!loginBlock || !registerBlock) return;
+        loginBlock.classList.add("d-none");
+        loginBlock.classList.remove("auth-toggle-show");
+        loginBlock.classList.add("auth-toggle-hide");
+
+        registerBlock.classList.remove("d-none");
+        registerBlock.classList.remove("auth-toggle-hide");
+        registerBlock.classList.add("auth-toggle-show");
+      }
+
+      if (showRegisterBtn) {
+        showRegisterBtn.addEventListener("click", function () {
+          showRegister();
+        });
+      }
+
+      if (showLoginBtn) {
+        showLoginBtn.addEventListener("click", function () {
+          showLogin();
+        });
+      }
+
+      const loginForm = document.getElementById("loginForm");
+      if (loginForm) {
+        loginForm.addEventListener("submit", function (e) {
+          e.preventDefault();
+
+          Array.from(loginForm.elements).forEach(function (el) {
+            if (el.tagName === "INPUT" && el.type !== "password") {
+              el.value = el.value.replace(/\s/g, "");
+            }
+          });
+
+          if (!loginForm.checkValidity()) {
+            loginForm.reportValidity();
+            return;
+          }
+
+          // window.location.href = "index.html";
+        });
+      }
+
+      const registerForm = document.getElementById("registerForm");
+      if (registerForm) {
+        registerForm.addEventListener("submit", function (e) {
+          e.preventDefault();
+
+          Array.from(registerForm.elements).forEach(function (el) {
+            if (el.tagName === "INPUT" && el.type !== "password") {
+              el.value = el.value.replace(/\s/g, "");
+            }
+          });
+
+          if (!registerForm.checkValidity()) {
+            registerForm.reportValidity();
+            return;
+          }
+
+          const pwd = document.getElementById("regPassword");
+          const confirmPwd = document.getElementById("regConfirmPassword");
+          if (pwd && confirmPwd && pwd.value !== confirmPwd.value) {
+            alert("Passwords do not match. Please check and try again.");
+            confirmPwd.focus();
+            return;
+          }
+
+        
+        });
+      }
+    })();
+  </script>
+  <script>
+    function validateGmailLive(input) {
+      input.value = input.value.replace(/\s/g, '');
+
+      const gmailRegex = /^[a-zA-Z0-9._%+-]+@gmail\.com$/;
+
+      if (input.value === "") {
+        input.classList.remove("is-invalid");
+        input.setCustomValidity("");
+        return;
+      }
+
+      if (!gmailRegex.test(input.value)) {
+        input.classList.add("is-invalid");   // show error immediately
+        input.setCustomValidity("Invalid Gmail");
+      } else {
+        input.classList.remove("is-invalid"); // hide error when correct
+        input.setCustomValidity("");
+      }
+    }
+  </script>
+  <script>
+    const loginForm = document.getElementById("loginForm");
+
+    loginForm.addEventListener("submit", function (e) {
+      e.preventDefault();
+
+      if (!loginForm.checkValidity()) {
+        loginForm.classList.add("was-validated");
+        return;
+      }
+
+      alert("Successfully submitted");
+      loginForm.reset();
+      loginForm.classList.remove("was-validated");
+    });
+
+    function togglePassword() {
+      const p = document.getElementById("loginPassword");
+      p.type = p.type === "password" ? "text" : "password";
+    }
+  </script>
+
+<script>
+  const registerForm = document.getElementById("registerForm");
+
+  registerForm.addEventListener("submit", function (e) {
+    e.preventDefault();
+
+    if (!registerForm.checkValidity()) {
+      registerForm.classList.add("was-validated");
+      return;
+    }
+
+    const pwd = document.getElementById("regPassword");
+    const confirmPwd = document.getElementById("regConfirmPassword");
+
+    if (pwd.value !== confirmPwd.value) {
+      confirmPwd.classList.add("is-invalid");
+      confirmPwd.setCustomValidity("Passwords do not match");
+      confirmPwd.focus();
+      return;
+    } else {
+      confirmPwd.classList.remove("is-invalid");
+      confirmPwd.setCustomValidity("");
+    }
+
+    // ✅ SUCCESS (NO REDIRECT)
+    alert("Registration successful");
+
+    // ✅ RESET FORM ONLY
+    registerForm.reset();
+    registerForm.classList.remove("was-validated");
+  });
+</script>
+
+<script>
+  const regPassword = document.getElementById("regPassword");
+  const regConfirmPassword = document.getElementById("regConfirmPassword");
+
+  regConfirmPassword.addEventListener("input", function () {
+    if (regConfirmPassword.value === "") {
+      regConfirmPassword.classList.remove("is-invalid");
+      regConfirmPassword.setCustomValidity("");
+      return;
+    }
+
+    if (regPassword.value !== regConfirmPassword.value) {
+      regConfirmPassword.classList.add("is-invalid");
+      regConfirmPassword.setCustomValidity("Passwords do not match");
+    } else {
+      regConfirmPassword.classList.remove("is-invalid");
+      regConfirmPassword.setCustomValidity("");
+    }
+  });
+</script>
+
+</body>
+
+</html>
